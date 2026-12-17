@@ -7,7 +7,7 @@
   import { contactSheet } from '$lib/contact/sheet';
   import { pageLink } from '$lib/data/contact';
   import { departments } from '$lib/data/projects';
-  import { mainNav, NAV_CTA, isCurrent, serviceMenu } from '$lib/data/site';
+  import { mainNav, NAV_CTA, isCurrent, serviceMenu, isDarkOnly } from '$lib/data/site';
 
   const SERVICES_HREF = '/servizi';
 
@@ -97,6 +97,47 @@
     }
   }
 
+
+  // ── Le voci del menu si costruiscono lettera per lettera ─────────────────────────
+  // Sorgente Codegrid «GSAP menu that builds every word» (id 1535937297642422272). SplitText si carica a riposo
+  // (non all'apertura: il primo tocco non deve vedere il testo saltare) e, se non e' pronto o c'e' movimento
+  // ridotto, il menu si apre semplicemente senza animazione.
+  function buildMenu(node: HTMLElement, open: boolean) {
+    if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return {};
+    let tl: { restart: () => unknown; kill: () => unknown } | null = null;
+    let loading: Promise<void> | null = null;
+    let isOpen = open;
+
+    const prepare = () =>
+      (loading ??= (async () => {
+        const [{ gsap }, { SplitText }] = await Promise.all([import('gsap'), import('gsap/SplitText')]);
+        gsap.registerPlugin(SplitText);
+        await document.fonts?.ready;
+        // per parole E caratteri: le parole tengono gli spazi fra le lettere («Chi siamo», non «Chisiamo»)
+        const targets = node.querySelectorAll<HTMLElement>('.mobile-nav-link, .cta-button-mobile');
+        const splits = Array.from(targets).map((t) => SplitText.create(t, { type: 'words,chars', mask: 'chars' }));
+        const line = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+        splits.forEach((sp, i) => line.fromTo(sp.chars, { yPercent: 115 }, { yPercent: 0, duration: 0.7, stagger: 0.02 }, 0.1 + i * 0.08));
+        tl = line;
+        if (isOpen) line.restart();
+      })());
+
+    const warm = () => void prepare();
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    if (idle) idle(warm);
+    else window.setTimeout(warm, 2500);
+
+    return {
+      update(next: boolean) {
+        isOpen = next;
+        if (next) tl ? tl.restart() : warm();
+      },
+      destroy() {
+        tl?.kill();
+      },
+    };
+  }
+
   // ── Menu a tendina dei servizi (schermi larghi) ──────────────────────────────────
   // Mouse: si apre al passaggio. Tastiera: si apre quando il fuoco entra nella voce. Tocco
   // (anche iPad in orizzontale): il tasto freccia accanto alla voce lo apre e lo chiude,
@@ -178,9 +219,6 @@
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
   class:header-at-top={isAtTop}
 >
-  <!-- Velo dietro il menu del telefono: un tocco fuori lo chiude. Pieno, senza sfocatura. -->
-  <div class="menu-scrim" class:menu-scrim-open={mobileMenuOpen} role="presentation" aria-hidden="true" on:click={() => closeMenu()}></div>
-
   <div class="header-container mx-auto px-4 md:px-6" class:pt-4={!isAtTop} class:pt-0={isAtTop}>
     <div
       class="floating-nav"
@@ -248,7 +286,7 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <ThemeToggle />
+        {#if !isDarkOnly(pathname)}<ThemeToggle />{/if}
         <a href={NAV_CTA.href} class="hidden sm:flex items-center cta-button">{NAV_CTA.label}</a>
 
         <button
@@ -271,7 +309,7 @@
     </div>
   </div>
 
-  <nav id="mobile-menu" aria-label="Menu" class="lg:hidden mobile-menu" class:mobile-menu-open={mobileMenuOpen}>
+  <nav id="mobile-menu" aria-label="Menu" class="lg:hidden mobile-menu" class:mobile-menu-open={mobileMenuOpen} use:buildMenu={mobileMenuOpen}>
     <ul class="mobile-menu-content px-5 py-5 flex flex-col gap-1">
       {#each mainNav as link, i}
         {#if link.href === SERVICES_HREF}
@@ -621,47 +659,30 @@
   }
 
   /* ── Menu del telefono ── */
-  .menu-scrim {
+  /* Menu del telefono: a tutto schermo, sfocato, con voci grandi numerate (sorgente Codegrid, id 1535937297642422272). */
+  .mobile-menu {
     position: fixed;
     inset: 0;
-    z-index: -1;
-    background: var(--scrim);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-  }
-
-  .menu-scrim-open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .mobile-menu {
-    position: absolute;
-    top: 100%;
-    left: 1rem;
-    right: 1rem;
-    margin-top: 0.5rem;
+    z-index: -1; /* dietro la barra con logo e pulsante, che restano toccabili */
+    margin: 0;
     display: flex;
     flex-direction: column;
-    background: var(--surface-menu);
-    border: 1px solid var(--surface-menu-border);
-    border-radius: 1.5rem;
-    max-height: 0;
+    justify-content: center;
+    padding: 6.5rem 0 0;
+    background: color-mix(in srgb, var(--bg-primary) 97%, transparent);
+    -webkit-backdrop-filter: blur(36px) saturate(150%);
+    backdrop-filter: blur(36px) saturate(150%);
     overflow-x: hidden;
-    overflow-y: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     /* chiuso = fuori da Tab e dai lettori di schermo, ma solo a fine dissolvenza */
     visibility: hidden;
     pointer-events: none;
-    overscroll-behavior: contain;
-    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, visibility 0s linear 0.35s;
-    box-shadow: var(--surface-menu-shadow);
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
   }
 
   .mobile-menu-open {
-    max-height: calc(100dvh - 7rem - env(safe-area-inset-bottom));
-    overflow-y: auto;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -670,8 +691,11 @@
 
   .mobile-menu-content {
     list-style: none;
-    margin: 0;
-    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    width: 100%;
+    max-width: 40rem;
+    margin: auto;
+    counter-reset: mm;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
   }
 
   .mobile-row {
@@ -685,20 +709,33 @@
   }
 
   .mobile-nav-link {
-    display: flex;
-    align-items: center;
-    min-height: 3rem;
-    padding: 0.75rem 1rem;
-    font-size: 1.0625rem;
-    font-weight: 500;
+    /* In linea (non flex): dopo la divisione in parole gli spazi fra le parole restano quelli veri in ogni motore
+       (in un contenitore flex spariscono in Chrome e il rimedio con `gap` raddoppiava lo spazio in WebKit). */
+    display: block;
+    min-height: 3.5rem;
+    padding: 0.25rem 0;
+    font-size: clamp(2.25rem, 11vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
     color: var(--text-primary);
-    border-radius: 0.75rem;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
+  }
+  .mobile-nav-link::before {
+    counter-increment: mm;
+    content: counter(mm, decimal-leading-zero);
+    display: inline-block;
+    vertical-align: top;
+    margin: 0.7rem 0.75rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-pink-ink);
   }
 
   .mobile-nav-link[aria-current='page'] {
     color: var(--brand-pink-ink);
-    background: var(--brand-pink-soft);
   }
 
   .mobile-expand {

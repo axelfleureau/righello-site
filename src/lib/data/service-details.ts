@@ -73,6 +73,8 @@ export interface ServiceDetail {
   subtitle: string;
   /** Una riga per l'indice dei servizi. */
   tagline: string;
+  /** La promessa in voce del lettore, per la scheda in home: un metodo, mai un esito (vedi `claims.test.ts`). */
+  homePitch: string;
   accent: [string, string];
   /** Cosa ottiene chi sceglie questo servizio (tre frasi, nel riquadro dell'apertura). */
   outcomes: Outcome[];
@@ -98,6 +100,7 @@ export const serviceDetails: ServiceDetail[] = [
     subtitle:
       'Gestione completa dei social media, produzione dei contenuti e piano editoriale, pensati per creare un rapporto vero con chi ti segue e portare richieste.',
     tagline: 'Strategie che si misurano',
+    homePitch: 'Sapere cosa dire, a chi e perché.',
     accent: ['#D6487E', '#7A2B8F'],
     outcomes: [
       { title: 'Una linea chiara', text: 'Cosa dire, a chi e con quale obiettivo, in un piano mensile con calendario e rubriche.' },
@@ -193,6 +196,7 @@ export const serviceDetails: ServiceDetail[] = [
     subtitle:
       'Campagne pubblicitarie con misurazione precisa e automazioni per ottimizzare ogni euro investito: più ritorno, meno spreco.',
     tagline: 'Ogni euro con il suo numero accanto',
+    homePitch: 'Sapere dove va il tuo budget.',
     accent: ['#06B6D4', '#0B5C73'],
     outcomes: [
       { title: 'Ogni euro con il suo numero', text: 'Seguiamo ogni contatto, dal clic alla richiesta, con tracciamento sul sito e cruscotti su misura.' },
@@ -280,6 +284,7 @@ export const serviceDetails: ServiceDetail[] = [
     subtitle:
       'Progettiamo e sviluppiamo siti web, negozi online, web app e software su misura per aziende a Pordenone e Mestre. Soluzioni che crescono con te, collegate ai tuoi strumenti e potenziate dall’intelligenza artificiale.',
     tagline: 'Soluzioni digitali su misura',
+    homePitch: 'Un sito o un software che il tuo team usa davvero.',
     accent: ['#8B5CF6', '#4C2A9A'],
     outcomes: [
       { title: 'Si fa trovare e si fa capire', text: 'Struttura, testi e SEO tecnico pensati perché chi cerca arrivi alla richiesta.' },
@@ -382,6 +387,7 @@ export const serviceDetails: ServiceDetail[] = [
     subtitle:
       'Righello, studio digitale con sede legale a Pordenone e base operativa a Mestre, costruisce agenti AI su misura. Un agente AI è un programma che svolge compiti ripetitivi accanto al team e passa a una persona i casi dubbi. Risponde partendo dai dati dell’azienda, collegato a gestionale, email e documenti: lavora al fianco del team, non al suo posto.',
     tagline: 'Un collega digitale al fianco del tuo team',
+    homePitch: 'Meno compiti ripetitivi per il tuo team.',
     accent: ['#10B981', '#0A5C42'],
     outcomes: [
       { title: 'Meno lavoro ripetitivo', text: 'Amministrazione, assistenza di base e documenti diventano processi che girano da soli.' },

@@ -116,19 +116,22 @@
 }
 
 .lp-kicker::before {
+  /* un pezzo di scala a tacche: il segno del marchio al posto del trattino */
   content: '';
-  width: 1.6rem;
-  height: 1px;
-  background: currentColor;
+  width: 1.9rem;
+  height: 0.55rem;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 0.38rem) 0 100% / 100% 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
 }
 
 /* Titolo di sezione: Degular Display 700, la parola evidenziata in gradiente dell'accento */
 .lp-title {
   margin: 0;
   font-weight: var(--pg-display-weight);
-  font-size: clamp(2rem, 4.6vw, 3.8rem);
-  line-height: 1.04;
-  letter-spacing: var(--pg-display-tracking);
+  font-size: clamp(2.2rem, 5.6vw, 4.9rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   color: var(--lp-ink);
 }

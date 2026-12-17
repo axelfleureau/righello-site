@@ -343,6 +343,7 @@
     <div class="section-container hero-grid">
       <RevealOnScroll animation="fly-up">
       <div class="hero-copy">
+        <div class="rl-ruler" style="margin-bottom: 1.2rem" aria-hidden="true"></div>
         <a class="source-pill" href={agencySourceUrl} target="_blank" rel="noopener noreferrer">
           Bando 2026 chiuso — risorse esaurite
         </a>
@@ -1015,15 +1016,21 @@
   .urgency-section h2,
   .landing-section-header h2 {
     color: var(--text-primary);
-    letter-spacing: 0;
+  }
+  .final-copy h2,
+  .urgency-section h2,
+  .landing-section-header h2 {
+    letter-spacing: -0.02em;
   }
 
   .hero-copy h1 {
     margin-top: 1.25rem;
-    font-size: clamp(2.25rem, 5.1vw, 4rem);
-    line-height: 1.02;
-    font-weight: 800;
-    max-width: 18ch;
+    font-size: clamp(2.25rem, 4.8vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.024em;
+    font-weight: 700;
+    max-width: 20ch;
+    text-wrap: balance;
   }
 
   .hero-subtitle {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/stores';
   /**
    * Titolo, descrizione, indirizzo canonico e anteprime (Open Graph e X) di una pagina, in un punto solo.
    * Ogni pagina pubblica lo usa invece di riscrivere le stesse quindici righe: cambiare cosa si dichiara
@@ -17,7 +18,9 @@
   export let imageAlt: string | undefined = undefined;
 
   $: url = `${SITE_URL}${path}`;
-  $: image = ogImageUrl(path);
+  // Sul dominio vero l'immagine e' quella del sito; su un'anteprima (altro indirizzo) e' quella dell'anteprima,
+  // cosi' condividendola si vede la copertina nuova e non quella pubblicata.
+  $: image = ogImageUrl(path, $page.url.hostname === new URL(SITE_URL).hostname ? SITE_URL : $page.url.origin);
   $: alt = imageAlt ?? title.replace(/ \| Righello$/, '');
 </script>
 

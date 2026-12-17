@@ -1,85 +1,35 @@
 <script lang="ts">
   import { contactHref } from '$lib/data/contact';
-  import { projects, departments, clients } from '$lib/data/projects';
-  import { caseStudies, softwareStudies, appStudies } from '$lib/data/case-studies';
+  import { clients } from '$lib/data/projects';
   import RevealOnScroll from '$lib/components/RevealOnScroll.svelte';
-  import GlowCard from '$lib/components/GlowCard.svelte';
   import LogoCarousel from '$lib/components/LogoCarousel.svelte';
   import MagneticButton from '$lib/components/MagneticButton.svelte';
-  import AnimatedCounter from '$lib/components/AnimatedCounter.svelte';
   import AnimatedVideoTestimonials from '$lib/components/AnimatedVideoTestimonials.svelte';
-  import TestimonialsParallax from '$lib/components/TestimonialsParallax.svelte';
   import StickyScrollReveal from '$lib/components/StickyScrollReveal.svelte';
   import AppleScrolly from '$lib/components/AppleScrolly.svelte';
-  import HomeProducts from '$lib/components/home/HomeProducts.svelte';
-  import BenefitsSection from '$lib/components/BenefitsSection.svelte';
-  import FAQ from '$lib/components/FAQ.svelte';
+  import HomeManifesto from '$lib/components/home/HomeManifesto.svelte';
+  import HomeParete from '$lib/components/home/HomeParete.svelte';
+  import HomeServices from '$lib/components/home/HomeServices.svelte';
+  import HomeMetodo from '$lib/components/home/HomeMetodo.svelte';
+  import PesoSection from '$lib/components/PesoSection.svelte';
+  import ScrollRail from '$lib/components/ScrollRail.svelte';
+  import HomeFaq from '$lib/components/home/HomeFaq.svelte';
   import SeoHead from '$lib/components/SeoHead.svelte';
-  import BackgroundBeams from '$lib/components/BackgroundBeams.svelte';
   import SectionDivider from '$lib/components/SectionDivider.svelte';
   import SocialReelShowcase from '$lib/components/SocialReelShowcase.svelte';
   import HorizontalVideoShowcase from '$lib/components/HorizontalVideoShowcase.svelte';
-  import PesoSection from '$lib/components/PesoSection.svelte';
-  import RippleGrid from '$lib/components/RippleGrid.svelte';
-  import { onMount } from 'svelte';
   import { env } from '$env/dynamic/public';
   import type { PageData } from './$types';
 
   export let data: PageData;
   export let form: Record<string, unknown> | null = null;
-  
+
   const schedulingUrl = env.PUBLIC_SCHEDULING_URL || contactHref();
-  
-  const homepageServices = departments.filter(dept => dept.id !== 'agenti-ai').map(dept => ({
-    id: dept.id,
-    title: dept.name,
-    description: dept.description,
-    icon: dept.icon === 'camera' ? 'sparkles' : dept.icon === 'target' ? 'target' : 'code',
-  }));
-  
-  
-  const featuredProjects = projects.filter(p => p.featured);
-  
-  // Solo numeri che il sito stesso può mostrare: i conteggi vengono dai dati, «tre» e «72 ore» da Contatti.
-  const stats = [
-    { value: softwareStudies.length, suffix: '', label: 'Prodotti software costruiti da noi' },
-    { value: appStudies.length, suffix: '', label: 'App per iPhone e iPad' },
-    { value: caseStudies.length, suffix: '', label: 'Progetti con scheda e stato reale' },
-    { value: 3, suffix: '', label: 'Fondatori che leggono ogni richiesta' },
-  ];
-  
+
   const credibilityBadges = [
     { icon: 'check', label: 'Startup innovativa' },
     { icon: 'check', label: 'App su App Store' },
     { icon: 'check', label: 'Risposta in 72 ore lavorative' },
-  ];
-
-  const localLandingLinks = [
-    {
-      href: '/progetti',
-      label: 'Case study e progetti Righello',
-      description: 'Siti web, campagne, contenuti, software custom e prodotti digitali realizzati per aziende reali.',
-    },
-    {
-      href: '/buffr',
-      label: 'BUFFR app iOS by Righello',
-      description: 'La camera buffer per iPhone firmata Righello S.r.l.: replay istantanei per sport, live event e creator.',
-    },
-    {
-      href: '/agenzia-marketing-pordenone',
-      label: 'Agenzia marketing a Pordenone',
-      description: 'Strategia, social, advertising, siti web e automazioni per aziende in Friuli-Venezia Giulia.',
-    },
-    {
-      href: '/agenzia-marketing-mestre',
-      label: 'Agenzia marketing a Mestre',
-      description: 'Marketing, contenuti, performance e sviluppo digitale per aziende tra Mestre, Venezia e Veneto.',
-    },
-    {
-      href: '/bando-intelligenza-artificiale-fvg-2026',
-      label: 'Bando Intelligenza Artificiale FVG 2026',
-      description: 'Consulenza per trasformare processi, documenti e workflow in un progetto AI finanziabile in Friuli Venezia Giulia.',
-    },
   ];
 
   // Hero poster URL — preloaded in <svelte:head> for fast cold-cache reveal.
@@ -137,7 +87,7 @@
     { name: 'Tomasella',               logo: '/logos/tomasella.png',          noFilter: true },
     { name: 'Reginato Srl',            logo: '/logos/reginato.png',           noFilter: true },
   ];
-  
+
   const processSteps = [
     {
       title: 'Audit e benchmark',
@@ -160,21 +110,13 @@
       icon: 'growth',
     },
   ];
-  
-  import { browser } from '$app/environment';
-  
-  let mounted = false;
-  
-  onMount(() => {
-    mounted = true;
-  });
 </script>
 
 <SeoHead
   path="/"
-  title="Righello | Agenzia Marketing a Pordenone e Mestre"
-  description="Agenzia marketing a Pordenone e Mestre: social media, advertising, siti web, software e automazioni AI per aziende in Friuli-Venezia Giulia e Veneto."
-  imageAlt="Righello, agenzia marketing a Pordenone e Mestre: social, advertising, siti web, software e agenti AI"
+  title="Righello | Marketing e software a Pordenone e Mestre"
+  description="Studio digitale a Pordenone e Mestre: marketing, social, advertising, siti web, app e software su misura, agenti AI per aziende in Friuli-Venezia Giulia e Veneto."
+  imageAlt="Righello, studio digitale a Pordenone e Mestre: marketing, siti web, app, software e agenti AI"
 />
 
 <svelte:head>
@@ -185,134 +127,25 @@
   <link rel="preload" as="image" href={heroPosterUrl} fetchpriority="high" />
 </svelte:head>
 
-<AppleScrolly 
-  {credibilityBadges} 
+<ScrollRail />
+
+<AppleScrolly
+  {credibilityBadges}
   partners={heroPartners}
   heroVideoCloudinaryUrl={data.heroVideo?.cloudinaryUrl}
   heroVideoYoutubeId={data.heroVideo?.youtubeId ?? 'Rj5N4BMF-Vw'}
   heroVideoThumbnailUrl={data.heroVideo?.thumbnailUrl}
 />
 
-<!-- Aggiunta (non sostituisce niente): i prodotti veri, con lo stato di ognuno, subito dopo l'apertura. -->
-<HomeProducts />
-
-<SectionDivider fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
-
-<section id="risultati" class="section-padding relative overflow-hidden" style="background: var(--bg-secondary);">
-  <div class="section-container">
-    <RevealOnScroll animation="fly-up">
-      <div class="section-header">
-        <p class="section-subtitle">In numeri</p>
-        <h2 class="section-title max-w-4xl mx-auto">
-          Numeri, non <span class="gradient-text">promesse</span>
-        </h2>
-      </div>
-    </RevealOnScroll>
-    
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8" style="grid-auto-rows: 1fr;">
-      {#each stats as stat, i}
-        <RevealOnScroll animation="scale" delay={0} stagger={100} index={i}>
-          <div class="glass-card rounded-2xl p-6 md:p-8 text-center hover-lift h-full flex flex-col justify-center">
-            <div class="text-3xl md:text-4xl lg:text-5xl font-bold gradient-text mb-2">
-              <AnimatedCounter target={stat.value} duration={2000} />{stat.suffix}
-            </div>
-            <p class="text-sm md:text-base text-[var(--text-secondary)]">{stat.label}</p>
-          </div>
-        </RevealOnScroll>
-      {/each}
-    </div>
-  </div>
-</section>
-
-<SectionDivider fromColor="var(--bg-secondary)" toColor="var(--bg-primary)" />
-
-<section id="servizi" class="section-padding relative">
-  <div class="section-container">
-    <RevealOnScroll animation="fly-up">
-      <div class="section-header">
-        <p class="section-subtitle">I nostri servizi</p>
-        <h2 class="section-title mb-4">Cosa <span class="gradient-text">facciamo</span></h2>
-        <p class="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto">
-          Marketing, sviluppo web e automazione: tre competenze che lavorano insieme, con un solo interlocutore e numeri che si leggono.
-        </p>
-      </div>
-    </RevealOnScroll>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {#each homepageServices as service, i}
-        <RevealOnScroll animation="fly-up" stagger={80} index={i}>
-          <GlowCard class="h-full">
-            <div class="p-8">
-              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-righello-pink/20 to-cyan-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                {#if service.icon === 'palette'}
-                  <svg class="w-7 h-7 text-righello-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                  </svg>
-                {:else if service.icon === 'sparkles'}
-                  <svg class="w-7 h-7 text-righello-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                  </svg>
-                {:else if service.icon === 'code'}
-                  <svg class="w-7 h-7 text-righello-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                  </svg>
-                {:else if service.icon === 'camera'}
-                  <svg class="w-7 h-7 text-righello-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                {:else if service.icon === 'cpu'}
-                  <svg class="w-7 h-7 text-righello-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                {:else if service.icon === 'target'}
-                  <svg class="w-7 h-7 text-righello-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                {:else}
-                  <svg class="w-7 h-7 text-righello-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                {/if}
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-[var(--text-primary)]">{service.title}</h3>
-              <p class="text-[var(--text-secondary)] leading-relaxed">{service.description}</p>
-            </div>
-          </GlowCard>
-        </RevealOnScroll>
-      {/each}
-    </div>
-    
-    <RevealOnScroll animation="fly-up" delay={400}>
-      <div class="text-center mt-12">
-        <MagneticButton href="/servizi" variant="secondary">
-          Scopri tutti i servizi
-          <svg class="w-4 h-4 ml-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </MagneticButton>
-      </div>
-    </RevealOnScroll>
-
-    <RevealOnScroll animation="fly-up" delay={500}>
-      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-        {#each localLandingLinks as local}
-          <a
-            href={local.href}
-            class="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-righello-pink/50 hover:bg-white/[0.06]"
-          >
-            <span class="text-sm font-semibold uppercase tracking-[0.14em] text-righello-pink">{local.label}</span>
-            <p class="mt-2 text-sm md:text-base leading-relaxed text-[var(--text-secondary)]">{local.description}</p>
-          </a>
-        {/each}
-      </div>
-    </RevealOnScroll>
-  </div>
-</section>
+<!-- Dopo l'apertura: il manifesto (tre frasi), la parete di tutti i lavori (con lo stato vero di ognuno), i servizi. -->
+<HomeManifesto />
+<HomeParete />
+<HomeServices />
 
 <SectionDivider fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
 
 <div style="background: var(--bg-secondary);">
-  <HorizontalVideoShowcase 
+  <HorizontalVideoShowcase
     title="Creiamo esperienze memorabili"
     subtitle="Video Production"
     description="Video istituzionali, contenuti dimostrativi e casi studio per raccontare il tuo brand"
@@ -334,7 +167,7 @@
       </div>
     </RevealOnScroll>
   </div>
-  
+
   <AnimatedVideoTestimonials testimonials={data.testimonialItems} />
 </section>
 
@@ -342,7 +175,7 @@
   <div class="absolute inset-0 bg-gradient-to-r from-righello-pink/10 via-transparent to-righello-pink/10"></div>
   <div class="absolute top-0 left-0 w-64 h-64 bg-righello-pink/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
   <div class="absolute bottom-0 right-0 w-64 h-64 bg-righello-pink/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
-  
+
   <RevealOnScroll animation="fade">
     <div class="section-container">
       <div class="section-header">
@@ -351,10 +184,10 @@
       </div>
     </div>
   </RevealOnScroll>
-  
-  <LogoCarousel 
-    items={clients} 
-    speed={60} 
+
+  <LogoCarousel
+    items={clients}
+    speed={60}
     pauseOnHover={true}
     scaleOnHover={true}
     fadeEdges={false}
@@ -371,59 +204,41 @@
 
 <SectionDivider fromColor="var(--bg-secondary)" toColor="var(--bg-primary)" />
 
-<div style="background: var(--bg-primary);">
-  <BenefitsSection />
-</div>
+<HomeMetodo />
 
 <SectionDivider fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
 
+<PesoSection />
+
 <section id="metodo" class="relative" style="background: var(--bg-secondary);">
-  <StickyScrollReveal 
+  <StickyScrollReveal
     title="Il nostro metodo"
     subtitle="Come lavoriamo"
     content={processSteps}
   />
 </section>
 
-<PesoSection />
-
 <SectionDivider fromColor="var(--bg-secondary)" toColor="var(--bg-primary)" />
 
-<div class="relative overflow-hidden">
-  <div class="absolute inset-0">
-    <RippleGrid 
-      gridColor="#D6487E"
-      opacity={0.15}
-      gridSize={12}
-      gridThickness={18}
-      rippleIntensity={0.02}
-      fadeDistance={1.8}
-      vignetteStrength={2.5}
-      glowIntensity={0.1}
-      mouseInteraction={true}
-      mouseInteractionRadius={1.2}
-    />
-  </div>
-  <FAQ />
-</div>
+<HomeFaq />
 
 <SectionDivider fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
 
 <section id="contattaci" class="section-padding relative overflow-hidden" style="background: var(--bg-secondary);">
   <div class="absolute inset-0 cta-gradient"></div>
-  
+
   <div class="section-container relative z-10">
     <RevealOnScroll animation="scale">
       <div class="glass-card rounded-3xl p-8 md:p-16 text-center mx-auto">
         <h2 class="section-title mb-6">
-          Pronto a <span class="gradient-text">crescere?</span>
+          Dove vuoi essere <span class="gradient-text">tra sei mesi?</span>
         </h2>
         <p class="text-xl text-[var(--text-secondary)] mb-10 max-w-2xl mx-auto">
-          Ogni mese che passa senza una strategia è fatturato lasciato sul tavolo. Parliamo dei tuoi obiettivi e creiamo un piano d'azione concreto.
+          Raccontacelo in due righe. Ti rispondiamo entro 72 ore lavorative e partiamo da lì: la prima chiamata è gratuita.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <MagneticButton href={schedulingUrl} variant="primary" class="text-lg px-8 py-4">
-            Prenota una call gratuita
+            Raccontaci il tuo obiettivo
             <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -436,7 +251,7 @@
 
 <style>
   .cta-gradient {
-    background: 
+    background:
       radial-gradient(ellipse at center, rgba(214, 72, 126, 0.15) 0%, transparent 60%),
       radial-gradient(ellipse at 20% 80%, rgba(214, 72, 126, 0.1) 0%, transparent 50%);
   }

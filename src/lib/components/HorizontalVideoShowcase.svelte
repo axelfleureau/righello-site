@@ -433,9 +433,7 @@
     <RevealOnScroll animation="fly-up">
       <header class="section-header hvs-header">
         <p class="section-subtitle">{subtitle}</p>
-        <h2 id="horizontal-video-title" class="section-title-highlight mb-4">
-          <span class="highlight-box">{title}</span>
-        </h2>
+        <h2 id="horizontal-video-title" class="section-title mb-4">{title}</h2>
         <p class="text-lg md:text-xl text-[var(--text-secondary)] max-w-3xl mx-auto">
           {description}
         </p>
@@ -656,31 +654,6 @@
 {/if}
 
 <style>
-  .section-title-highlight {
-    font-size: clamp(1.75rem, 5vw, 3rem);
-    font-weight: 800;
-    color: var(--text-primary);
-    text-align: center;
-    line-height: 1.3;
-  }
-  
-  @media (min-width: 640px) {
-    .section-title-highlight {
-      line-height: 1.22;
-    }
-  }
-  
-  .highlight-box {
-    display: inline;
-    background: linear-gradient(135deg, #D6487E 0%, #a855f7 100%);
-    padding: 0.1em 0.4em;
-    color: white;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-  
   .carousel-container {
     display: flex;
     gap: 1.5rem;

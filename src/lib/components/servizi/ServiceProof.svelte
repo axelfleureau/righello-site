@@ -98,7 +98,7 @@
   .sp__body { display: flex; flex: 1; flex-direction: column; gap: 0.5rem; padding: 1.2rem 1.3rem 1.3rem; }
   .sp__icon { display: inline-flex; }
   .sp__kind { font: 500 0.68rem/1 var(--lp-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--lp-ink-3); }
-  .sp__name { font-weight: var(--pg-display-weight); font-size: 1.35rem; line-height: 1.1; letter-spacing: var(--pg-display-tracking); }
+  .sp__name { font-weight: 700; font-size: clamp(1.45rem, 1.2rem + 0.6vw, 1.85rem); line-height: 1.05; letter-spacing: -0.025em; }
   .sp__text { font-size: 0.93rem; line-height: 1.5; color: var(--lp-ink-2); text-wrap: pretty; }
   .sp__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin-top: auto; padding-top: 0.8rem; }
   .sp__go { font-size: 0.86rem; font-weight: 600; color: var(--lp-ink-2); transition: color 0.25s; }

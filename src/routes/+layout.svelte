@@ -1,5 +1,7 @@
 <script lang="ts">
   import '$styles/index.css';
+  import '$styles/misura.css';
+  import '$styles/consent.css';
   import type { ComponentType } from 'svelte';
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -8,14 +10,27 @@
   import { theme } from '$lib/stores/theme';
   import { onMount, tick } from 'svelte';
   import { browser } from '$app/environment';
-  import { afterNavigate } from '$app/navigation';
+  import { afterNavigate, onNavigate } from '$app/navigation';
   import { page } from '$app/stores';
   import { pauseOffscreenAnimations } from '$lib/utils/pauseOffscreenAnimations';
-  import { COMPANY, OG_IMAGE, SITE_URL } from '$lib/data/site';
+  import { COMPANY, OG_IMAGE, SITE_URL, isDarkOnly } from '$lib/data/site';
   import { DEFAULT_ATTR, LD_ATTR, overriddenKeys } from '$lib/seo/head';
   import type { LayoutData } from './$types';
 
   export let data: LayoutData;
+
+  // Transizione fra pagine: dissolvenza con un piccolo spostamento (stili in `index.css`); la barra e il righello
+  // di scorrimento restano fermi. Non parte con movimento ridotto o dove il browser non la supporta.
+  onNavigate((navigation) => {
+    const start = (document as Document & { startViewTransition?: (cb: () => Promise<void>) => unknown }).startViewTransition;
+    if (!start || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    return new Promise<void>((resolve) => {
+      start.call(document, async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
+  });
 
   onMount(() => {
     theme.init();
@@ -39,8 +54,13 @@
     };
   });
 
+  // Le pagine solo scure forzano il tema scuro (la scelta di chi visita resta salvata e torna altrove).
+  $: darkOnly = isDarkOnly($page.url.pathname);
+  $: effectiveTheme = darkOnly ? 'dark' : $theme;
+  // dipende anche da `$theme`: `theme.init()` scrive la scelta salvata dopo il primo calcolo e va riportata a scuro
   $: if (browser) {
-    document.documentElement.setAttribute('data-theme', $theme);
+    $theme;
+    document.documentElement.setAttribute('data-theme', effectiveTheme);
   }
 
   // Quali valori di partenza la pagina corrente sostituisce con i propri (nel browser; sul
@@ -92,7 +112,7 @@
 </script>
 
 <svelte:head>
-  <meta name="theme-color" content={THEME_COLOR[$theme]} />
+  <meta name="theme-color" content={THEME_COLOR[effectiveTheme]} />
   <meta property="og:site_name" content={COMPANY.name} />
   <!-- Il testo piano del sito per chi legge con un assistente AI -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Righello in testo piano (llms.txt)" />
@@ -105,7 +125,7 @@
   {/each}
 </svelte:head>
 
-<div data-theme={$theme}>
+<div data-theme={effectiveTheme}>
   {#if browser}
     <CustomCursor />
   {/if}

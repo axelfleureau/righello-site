@@ -49,7 +49,7 @@ function createThemeStore() {
           theme = stored;
         }
         
-        document.documentElement.setAttribute('data-theme', theme);
+        // L'attributo lo scrive `+layout.svelte` (tiene conto delle pagine solo scure): qui si allinea solo lo store.
         set(theme);
       }
     }

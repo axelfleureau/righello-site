@@ -1,5 +1,6 @@
 <script lang="ts">
   import { contactHref, pageLink } from '$lib/data/contact';
+  import { onMount } from 'svelte';
   import { browser } from '$app/environment';
   import { page } from '$app/stores';
   import MagneticButton from './MagneticButton.svelte';
@@ -36,6 +37,40 @@
     else window.open(COOKIE_POLICY_URL, '_blank', 'noopener');
   }
 
+  // Il piede si rivela mentre entra: il contenuto risale di qualche decina di pixel (sorgente Codegrid
+  // «3D parallax footer reveal», id 1454366515141935267: contenitore da -35 % a 0 mentre il piede entra).
+  // Adattamenti: spostamento in PIXEL e limitato (in percentuale, sul telefono il piede e' alto e il titolo
+  // finiva tagliato), progresso letto dal rettangolo vero a ogni fotogramma e solo con il piede in vista.
+  let footerEl: HTMLElement;
+  let revealEl: HTMLElement;
+  onMount(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let visible = false;
+    let raf = 0;
+    const frame = () => {
+      raf = 0;
+      if (!visible) return;
+      const r = footerEl.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, Math.min(r.height, vh))));
+      const max = Math.min(140, r.height * 0.2);
+      revealEl.style.transform = p >= 1 ? '' : `translate3d(0, ${(-max * (1 - p)).toFixed(1)}px, 0)`;
+      raf = requestAnimationFrame(frame);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(frame);
+      },
+      { rootMargin: '10% 0px' }
+    );
+    io.observe(footerEl);
+    return () => {
+      io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  });
+
   function scrollToTop() {
     if (browser) {
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -43,8 +78,10 @@
   }
 </script>
 
-<footer class="footer">
+<footer class="footer" bind:this={footerEl}>
   <div class="footer-top-border"></div>
+
+  <div class="footer-reveal" bind:this={revealEl}>
 
   {#if !hasOwnClosing($page.url.pathname)}
   <div class="footer-cta section-container">
@@ -138,6 +175,7 @@
     <img src="/logo-white.png" alt="" class="footer-giant-logo-img logo-on-dark" loading="lazy" decoding="async" width="1200" height="294" />
     <img src="/logo-full.png" alt="" class="footer-giant-logo-img logo-on-light" loading="lazy" decoding="async" width="1200" height="294" />
   </div>
+  </div>
 </footer>
 
 <style>
@@ -148,6 +186,11 @@
     color: var(--text-primary);
     overflow-x: hidden;
     overflow-y: visible;
+    /* il contenuto che risale si taglia sul bordo alto del piede (e solo li') */
+    clip-path: inset(0 0 -600px 0);
+  }
+  .footer-reveal {
+    will-change: transform;
   }
 
   .footer-top-border {

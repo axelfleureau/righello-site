@@ -11,7 +11,7 @@ export const SITE_URL = 'https://www.wearerighello.com';
  * Immagini di condivisione: una per pagina in `static/og/`, generate da `scripts/og-images.ts`.
  * Il `?v=` si cambia qui, una volta, quando le immagini vengono rifatte (i social tengono in memoria l'indirizzo).
  */
-export const OG_VERSION = 1;
+export const OG_VERSION = 2;
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
 /** Immagine di partenza: una pagina che non ne dichiara una (area riservata, errori) usa quella della home. */
@@ -30,6 +30,16 @@ export const COMPANY = {
   region: 'Veneto',
   founded: '2023',
 } as const;
+
+/**
+ * I due luoghi di Righello, con le coordinate vere in gradi, primi e secondi: le leggono le pagine di zona
+ * (anelli con le coordinate) e le copertine di condivisione. Un solo posto.
+ */
+export const PLACES = {
+  pordenone: { name: 'Pordenone', lat: '45°57′25″ N', lon: '12°39′37″ E' },
+  mestre: { name: 'Mestre', lat: '45°29′25″ N', lon: '12°14′18″ E' },
+} as const;
+export type PlaceKey = keyof typeof PLACES;
 
 /** Privacy e cookie: la gestione e' di iubenda, qui servono solo gli indirizzi. */
 export const PRIVACY_URL = 'https://www.iubenda.com/privacy-policy/47301653';
@@ -105,6 +115,15 @@ export const softwareHouseLinks = [
   { zone: 'pordenone', href: '/software-house-pordenone', label: 'Software house a Pordenone' },
   { zone: 'mestre', href: '/software-house-mestre', label: 'Software house a Mestre' },
 ] as const;
+
+/**
+ * Pagine disegnate solo in scuro (servizi, zone, software house, schede progetto, BUFFR): su queste il tema e'
+ * sempre scuro, anche se chi visita ha scelto il chiaro. Prima la pagina restava scura e la barra in alto
+ * diventava chiara: i link non si leggevano (difetto del sito pubblicato, trovato il 17/12/2026).
+ * La stessa regola e' ripetuta nel piccolo script di `app.html` (parte prima del primo disegno): se cambia qui, cambia li'.
+ */
+export const DARK_ONLY = /^\/(servizi|agenzia-marketing-|software-house-|buffr)|^\/progetti\/./;
+export const isDarkOnly = (pathname: string) => DARK_ONLY.test(pathname);
 
 export interface ServiceMenuItem {
   /** Id del reparto in `departments` (titolo e frase vengono da li'). */

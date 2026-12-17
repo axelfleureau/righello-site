@@ -21,7 +21,7 @@ export const homeFaqs: Faq[] = [
     question: 'Quali risultati posso aspettarmi?',
     structured: false,
     answer:
-      "I risultati variano in base al settore e agli obiettivi. I nostri clienti vedono in media un aumento del 340% dell'engagement e un ROAS di 8.5x sulle campagne advertising. Forniamo report mensili dettagliati con KPI trasparenti, così i numeri parlano da soli."
+      'Dipende dal settore e dai tuoi obiettivi, e chi ti promette un numero prima di conoscerti non può saperlo. Quello che possiamo prometterti è il metodo: partiamo da obiettivi concordati con te, misuriamo dal clic alla richiesta dove il tracciamento lo permette e ogni mese ricevi un report con cosa ha funzionato e cosa cambiamo. Dove i dati non arrivano, te lo diciamo.',
   },
   {
     question: 'Quanto tempo ci vuole per vedere i primi risultati?',

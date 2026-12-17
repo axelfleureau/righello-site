@@ -33,7 +33,8 @@
   .sf__head { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
   .sf__head .lp-title { font-size: clamp(1.9rem, 3.6vw, 3rem); }
 
-  .sf__item { border-top: 1px solid var(--lp-line-strong); }
+  .sf__list { counter-reset: faq; }
+  .sf__item { border-top: 1px solid var(--lp-line-strong); counter-increment: faq; }
   .sf__item:last-child { border-bottom: 1px solid var(--lp-line-strong); }
 
   .sf__item summary {
@@ -45,20 +46,33 @@
     padding: 1rem 0;
     cursor: pointer;
     list-style: none;
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.35;
+    font-size: clamp(1.1rem, 1rem + 0.45vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     -webkit-tap-highlight-color: transparent;
   }
+  /* numero a margine, come nel registro delle pagine */
+  .sf__item summary span::before {
+    content: counter(faq, decimal-leading-zero);
+    display: inline-block;
+    min-width: 2.1rem;
+    margin-right: 0.4rem;
+    font: 500 0.78rem/1 var(--lp-label);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--lp-pink);
+    vertical-align: 0.15em;
+  }
   .sf__item summary::-webkit-details-marker { display: none; }
-  .sf__item summary:hover { color: #fff; }
+  .sf__item summary:hover { color: color-mix(in srgb, var(--a) 40%, #fff); }
 
   .sf__plus { position: relative; flex: none; width: 1.1rem; height: 1.1rem; }
   .sf__plus::before, .sf__plus::after { content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: var(--lp-ink-2); border-radius: 2px; transition: transform 0.3s var(--lp-ease); }
   .sf__plus::after { transform: rotate(90deg); }
   .sf__item[open] .sf__plus::after { transform: rotate(0); }
 
-  .sf__item p { margin: 0 0 1.3rem; max-width: 40rem; font-size: 0.98rem; line-height: 1.6; color: var(--lp-ink-2); text-wrap: pretty; }
+  .sf__item p { margin: 0 0 1.3rem; padding-left: 2.5rem; max-width: 42rem; font-size: 0.98rem; line-height: 1.6; color: var(--lp-ink-2); text-wrap: pretty; }
 
   @media (prefers-reduced-motion: reduce) { .sf__plus::before, .sf__plus::after { transition: none; } }
 </style>

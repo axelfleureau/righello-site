@@ -1,62 +1,54 @@
 <script lang="ts">
   import { contactHref } from '$lib/data/contact';
-  import BentoGrid from './BentoGrid.svelte';
   import CardFlip from './CardFlip.svelte';
-  import StatCard from './StatCard.svelte';
   import RevealOnScroll from './RevealOnScroll.svelte';
   import { inview } from '$lib/actions/inview';
   
+  // Quattro media, quattro battute che si rispondono: ti trovano · ti credono · ti ricordano · restano.
+  // Copy: ogni frase promette un metodo, non un esito (regola di `claims.test.ts`).
   const pesoCards = [
     {
       id: 'paid',
-      title: 'PAID Media',
-      subtitle: 'Massima copertura',
-      description: 'Massima copertura e targeting, ma percepita come meno credibile',
-      features: ['CTR ottimizzato', 'CPL tracciato', 'ROAS continuo', 'A/B Testing'],
+      title: 'Paid media',
+      subtitle: 'Ti trovano',
+      description: 'Ti portano davanti a chi ancora non ti conosce, nel momento in cui cerca o scorre. Costa: per questo ogni annuncio si misura.',
+      features: ['Quanto costa un contatto', 'Quali annunci reggono', 'Test su testi e immagini', 'Dove spostare il budget'],
       color: '#D6487E',
-      buttonText: 'Scopri Paid',
+      buttonText: 'Parliamone',
       buttonHref: contactHref()
     },
     {
       id: 'earned',
-      title: 'EARNED Media',
-      subtitle: 'Credibilità esterna',
-      description: 'Rassegna stampa, menzioni, recensioni non pagate',
-      features: ['Menzioni tracking', 'Sentiment analysis', 'PR digitale', 'Influencer UGC'],
+      title: 'Earned media',
+      subtitle: 'Ti credono',
+      description: 'Quello che dicono di te gli altri: stampa, recensioni, menzioni. Non si compra, si merita, e di solito pesa più di quello che dici tu.',
+      features: ['Menzioni e recensioni', 'Cosa si dice di te', 'Passaparola digitale', 'Contenuti dei clienti'],
       color: '#06B6D4',
-      buttonText: 'Scopri Earned',
+      buttonText: 'Parliamone',
       buttonHref: contactHref()
     },
     {
       id: 'shared',
-      title: 'SHARED Media',
-      subtitle: 'Community building',
-      description: 'Social media organici: like, commenti, condivisioni e community building',
-      features: ['Engagement rate', 'Crescita community', 'Content virali', 'Brand ambassador'],
+      title: 'Shared media',
+      subtitle: 'Ti ricordano',
+      description: 'Le conversazioni sui social: commenti, condivisioni, community. Qui non sei un logo, sei qualcuno con cui parlare.',
+      features: ['Commenti e condivisioni', 'Crescita della community', 'Contenuti da condividere', 'Chi parla bene di te'],
       color: '#A855F7',
-      buttonText: 'Scopri Shared',
+      buttonText: 'Parliamone',
       buttonHref: contactHref()
     },
     {
       id: 'owned',
-      title: 'OWNED Media',
-      subtitle: 'Asset proprietari',
-      description: 'Controllo del messaggio, base SEO, hub per contenuti da distribuire',
-      features: ['Traffico organico', 'Lead generation', 'Email automation', 'Conversioni'],
+      title: 'Owned media',
+      subtitle: 'Restano',
+      description: 'Il tuo sito, le tue email, i tuoi contenuti: il posto dove controlli il messaggio e dove arriva chi è pronto a scegliere.',
+      features: ['Visite dal sito', 'Richieste di contatto', 'Email automatiche', 'Contenuti che durano'],
       color: '#22C55E',
-      buttonText: 'Scopri Owned',
+      buttonText: 'Parliamone',
       buttonHref: contactHref()
     }
   ];
-  
-  // Fatti del metodo, già scritti nelle pagine dei servizi: nessuna statistica esterna senza fonte.
-  const statCards = [
-    { value: 4, suffix: '', label: 'tipi di media nel metodo: pagati, guadagnati, condivisi, di proprietà', color: '#D6487E' },
-    { value: 1, suffix: '', label: 'report al mese: cosa ha funzionato, cosa cambiamo', color: '#06B6D4' },
-    { value: 3, suffix: ' mesi', label: 'di solito, per vedere i primi miglioramenti', color: '#A855F7' },
-    { value: 72, suffix: ' ore', label: 'lavorative per la prima risposta', color: '#22C55E' }
-  ];
-  
+
   const kpiCards = [
     { type: 'P' as const, label: 'CTR, CPL', color: '#D6487E' },
     { type: 'E' as const, label: 'Menzioni, Sentiment', color: '#06B6D4' },
@@ -70,11 +62,11 @@
   <div class="section-container">
     <RevealOnScroll>
       <div id="pesoframework" class="section-header">
-        <span class="section-subtitle">Il Metodo</span>
-        <h2 class="section-title">PESO Framework</h2>
+        <span class="section-subtitle">Il metodo PESO</span>
+        <h2 class="section-title">Ti trovano. Ti credono.<br /><span class="gradient-text">Ti ricordano. Restano.</span></h2>
         <p class="section-description">
-          Un approccio integrato che unisce Paid, Earned, Shared e Owned media 
-          per creare ecosistemi di marketing che si amplificano a vicenda.
+          Paid, Earned, Shared, Owned: quattro strade che portano alla stessa scelta, e che funzionano meglio
+          quando si passano il testimone invece di andare ognuna per conto suo.
           <strong>Obiettivi chiari, numeri leggibili, un report ogni mese.</strong>
         </p>
       </div>
@@ -91,11 +83,11 @@
             </svg>
           </span>
           <p class="banner-text">
-            <strong>Il vero segreto:</strong> Integrazione tra PESO. Evitare silos, lavorare per amplificazione incrociata.
+            <strong>Il punto non è la singola strada:</strong> è come si passano il testimone.
           </p>
         </div>
         <div class="banner-example">
-          Un post su LinkedIn (Owned) → diventa ADS (Paid) → è condiviso (Shared) → finisce menzionato da blog o stampa (Earned)
+          Un articolo sul tuo sito (Owned) diventa un annuncio (Paid), qualcuno lo condivide (Shared), un blog lo cita (Earned)
         </div>
       </div>
     </RevealOnScroll>
@@ -118,7 +110,7 @@
     
     <RevealOnScroll delay={300}>
       <div class="kpi-section">
-        <h3 class="kpi-title">KPI & Misurazione</h3>
+        <h3 class="kpi-title">Cosa misuriamo, per ogni strada</h3>
         <div class="kpi-chips">
           {#each kpiCards as kpi}
             <div class="kpi-chip" style="--chip-color: {kpi.color}">
@@ -127,19 +119,6 @@
             </div>
           {/each}
         </div>
-      </div>
-    </RevealOnScroll>
-    
-    <RevealOnScroll delay={350}>
-      <div class="stats-row">
-        {#each statCards as stat}
-          <StatCard 
-            value={stat.value}
-            suffix={stat.suffix}
-            label={stat.label}
-            color={stat.color}
-          />
-        {/each}
       </div>
     </RevealOnScroll>
     
@@ -339,21 +318,8 @@
   }
 
   
-  .stats-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: 3rem;
-  }
 
   
-  @media (min-width: 768px) {
-
-    .stats-row {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-    }
-  }
 
   
 

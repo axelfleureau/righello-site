@@ -397,44 +397,53 @@
     }
   }
   
+  /* Intestazioni di sezione, stile editoriale Righello: a sinistra, titolo monumentale, etichetta con un
+     pezzo di scala a tacche (docs/rifacimento-2026/04-stile-editoriale-righello.md). Un punto solo per
+     video, testimonianze, loghi, reel e PESO. */
   .section-header {
-    text-align: center;
+    text-align: left;
     margin-bottom: var(--space-xl);
   }
-  
+  .section-header > p,
+  .section-header > h2 + p {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
   @media (min-width: 768px) {
     .section-header {
       margin-bottom: var(--space-2xl);
     }
   }
-  
+
   .section-subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
     font-size: var(--text-sm);
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    color: var(--gradient-start);
+    color: var(--brand-pink-ink);
     margin-bottom: var(--space-sm);
   }
-  
+  .section-subtitle::before {
+    content: '';
+    width: 1.9rem;
+    height: 0.55rem;
+    background:
+      repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 0.38rem) 0 100% / 100% 100% no-repeat,
+      linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  }
+
   .section-title {
-    font-size: var(--text-4xl);
+    font-size: clamp(2.4rem, 6.4vw, 6rem);
     font-weight: 700;
+    letter-spacing: -0.03em;
     color: var(--text-primary);
-    line-height: 1.05;
+    line-height: 1;
+    text-wrap: balance;
   }
-  
-  @media (min-width: 768px) {
-    .section-title {
-      font-size: var(--text-5xl);
-    }
-  }
-  
-  @media (min-width: 1024px) {
-    .section-title {
-      font-size: var(--text-6xl);
-    }
-  }
-  
+
   .heading-xl {
     @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[0.95] tracking-tight;
   }
@@ -891,10 +900,30 @@ main:focus {
   outline: none;
 }
 
-/* Avviso cookie (iubenda): testi e scelte sono suoi, qui si sistema solo cio' che lo rende
-   scomodo da toccare. Rifiuta e Accetta restano identici fra loro (scelta equa); tutti i
-   pulsanti arrivano ai 44 px di altezza minima per il dito. */
-#iubenda-cs-banner .iubenda-cs-btn-primary,
-#iubenda-cs-banner .iubenda-cs-customize-btn {
-  min-height: 44px;
+/* Avviso cookie (iubenda): vedi consent.css. */
+
+
+/* Transizione fra pagine (View Transition API, vedi `+layout.svelte`): esce verso l'alto, entra dal basso. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: rl-vt-out 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: rl-vt-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.06s both;
+  }
+  header.fixed {
+    view-transition-name: rl-header;
+  }
+}
+@keyframes rl-vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes rl-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }

@@ -35,7 +35,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   const response = await resolve(event, { transformPageChunk: ({ html }) => dedupeHead(html) });
 
-  if (response.status >= 400) {
+  // L'anteprima (Cloudflare, `SITE_PREVIEW=1`) non deve finire nei motori di ricerca.
+  if (response.status >= 400 || process.env.SITE_PREVIEW === '1') {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
@@ -48,9 +49,13 @@ export const handle: Handle = async ({ event, resolve }) => {
   if (isStaticAsset) {
     response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
   } else {
+    // Anteprima: niente cache sulle pagine, cosi' dopo ogni rilascio si vede subito la versione nuova
+    // (l'adattatore Cloudflare mette in cache cio' che dichiara `s-maxage`).
     response.headers.set(
       'Cache-Control',
-      'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
+      process.env.SITE_PREVIEW === '1'
+        ? 'no-store'
+        : 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
     );
   }
 

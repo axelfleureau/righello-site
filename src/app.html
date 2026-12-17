@@ -9,6 +9,8 @@
       (function () {
         try {
           var t = localStorage.getItem('theme');
+          // pagine disegnate solo in scuro: stessa regola di `isDarkOnly` in `src/lib/data/site.ts`
+          if (/^\/(servizi|agenzia-marketing-|software-house-|buffr)|^\/progetti\/./.test(location.pathname)) t = 'dark';
           if (t === 'light' || t === 'dark') {
             document.documentElement.setAttribute('data-theme', t);
           }

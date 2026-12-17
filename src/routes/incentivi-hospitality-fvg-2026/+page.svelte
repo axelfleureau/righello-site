@@ -59,6 +59,7 @@
 <div class="inc-page">
   <section class="inc-hero">
     <div class="section-container">
+      <div class="rl-ruler" style="margin-bottom: 1.4rem" aria-hidden="true"></div>
       <RevealOnScroll animation="fly-up">
         <p class="inc-pill">Situazione al {informationDate}, dalle pagine ufficiali della Regione</p>
         <h1 id="titolo-pagina">Incentivi per hotel e strutture ricettive in Friuli-Venezia Giulia</h1>
@@ -309,7 +310,7 @@
   .inc-page { color: var(--text-primary); }
   .inc-hero { padding: 9rem 0 3.5rem; background: radial-gradient(60rem 22rem at 80% -10%, var(--brand-pink-soft), transparent 70%); }
   .inc-pill { display: inline-block; margin: 0 0 1rem; padding: 0.4rem 0.9rem; border: 1px solid var(--border-color); border-radius: 999px; font-size: var(--text-sm); color: var(--text-secondary); }
-  .inc-hero h1 { max-width: 22ch; margin: 0 0 1.25rem; font-size: clamp(2rem, 5.2vw, 3.6rem); line-height: 1.08; font-weight: 700; }
+  .inc-hero h1 { max-width: 17ch; margin: 0 0 1.4rem; font-size: clamp(2.4rem, 6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.024em; font-weight: 700; text-wrap: balance; }
   .inc-lead { max-width: 62ch; margin: 0 0 2rem; font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.6; }
   .inc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .inc-alt { background: var(--bg-secondary); }
@@ -331,8 +332,8 @@
   .inc-link { margin-top: auto; color: var(--brand-pink-ink); font-weight: 600; text-decoration: none; }
   .inc-link:hover { text-decoration: underline; }
 
-  .inc-calc { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 2rem; }
-  @media (min-width: 960px) { .inc-calc { grid-template-columns: 1.15fr 1fr; align-items: start; } }
+  .inc-calc { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
+  @media (min-width: 960px) { .inc-calc { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
   .inc-form, .inc-result { padding: 1.5rem; border: 1px solid var(--border-color); border-radius: 1.25rem; background: var(--bg-primary); }
   fieldset { margin: 0 0 1.25rem; padding: 0; border: 0; }
   legend { margin-bottom: 0.6rem; font-weight: 600; }

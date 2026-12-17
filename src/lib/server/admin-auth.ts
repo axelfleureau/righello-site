@@ -1,3 +1,4 @@
+import type { Cookies } from '@sveltejs/kit';
 import { createHash } from 'crypto';
 import { env } from '$env/dynamic/private';
 
@@ -23,7 +24,7 @@ export function isAdminAuthenticated(cookies: { get: (name: string) => string | 
   return token === computeToken();
 }
 
-export function setAdminCookie(cookies: { set: (name: string, value: string, options: Record<string, unknown>) => void }): void {
+export function setAdminCookie(cookies: Pick<Cookies, 'set'>): void {
   cookies.set(COOKIE_NAME, computeToken(), {
     path: '/',
     httpOnly: true,
@@ -33,7 +34,7 @@ export function setAdminCookie(cookies: { set: (name: string, value: string, opt
   });
 }
 
-export function deleteAdminCookie(cookies: { delete: (name: string, options: Record<string, unknown>) => void }): void {
+export function deleteAdminCookie(cookies: Pick<Cookies, 'delete'>): void {
   cookies.delete(COOKIE_NAME, { path: '/' });
 }
 

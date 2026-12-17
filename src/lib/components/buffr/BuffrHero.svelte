@@ -82,7 +82,7 @@
     font-weight: 900;
     font-size: clamp(2.9rem, 8.4vw, 6.4rem);
     line-height: 0.96;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 

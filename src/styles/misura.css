@@ -1,0 +1,86 @@
+/*
+ * La misura: il linguaggio visivo del sito. Righello = un righello (la E del marchio e' fatta di tre
+ * barre), quindi scale con tacche, quote con valore e indici numerati. Non e' decorazione: i numeri
+ * che il sito mostra sono misure vere (22 lavori, 72 ore, un report al mese) e si presentano come tali.
+ *
+ * Un solo posto per queste forme: i componenti usano le classi `rl-*` e le variabili `--rl-*`,
+ * mai una copia locale. Colori: rosa = azione e marca; ciano = SOLO dati misurati.
+ */
+:root {
+  --rl-tick: rgba(255, 255, 255, 0.2);
+  --rl-tick-major: rgba(255, 255, 255, 0.46);
+  --rl-step: 8px;       /* tacca piccola: sulla griglia a 8 */
+  --rl-major: 40px;     /* tacca lunga: ogni cinque */
+  --rl-ink-data: #06b6d4; /* ciano: solo dati misurati */
+}
+[data-theme='light'] {
+  --rl-tick: rgba(17, 24, 39, 0.2);
+  --rl-tick-major: rgba(17, 24, 39, 0.5);
+  --rl-ink-data: #0e7490; /* ciano scuro: 5,4:1 sul bianco */
+}
+
+/* Scala con tacche: una striscia da 12 px, piu' alta ogni cinque. Si mette in cima a una sezione. */
+.rl-ruler {
+  height: 12px;
+  background:
+    repeating-linear-gradient(90deg, var(--rl-tick-major) 0 1px, transparent 1px var(--rl-major)) bottom / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, var(--rl-tick) 0 1px, transparent 1px var(--rl-step)) bottom / 100% 6px no-repeat;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Indice numerato 001, 01: cifre di larghezza fissa, cosi' le colonne non ballano. */
+.rl-index {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+  color: var(--brand-pink-ink);
+}
+
+/* Quota: un valore misurato con le due estremita' segnate, come una linea di misura in un disegno. */
+.rl-quota {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  min-width: 0;
+}
+.rl-quota__line {
+  position: relative;
+  width: 100%;
+  min-width: 48px;
+  height: 9px;
+  background: linear-gradient(var(--rl-ink-data), var(--rl-ink-data)) center / 100% 1px no-repeat;
+}
+.rl-quota__line::before,
+.rl-quota__line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 9px;
+  background: var(--rl-ink-data);
+}
+.rl-quota__line::before { left: 0; }
+.rl-quota__line::after { right: 0; }
+.rl-quota__value {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1;
+  color: var(--text-primary);
+}
+.rl-quota__value small {
+  font-size: 0.5em;
+  font-weight: 600;
+  margin-left: 0.2em;
+  color: var(--rl-ink-data);
+}
+.rl-quota__label {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  max-width: 22ch;
+}

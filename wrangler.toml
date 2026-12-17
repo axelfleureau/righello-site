@@ -1,0 +1,10 @@
+# Anteprima della versione nuova su Cloudflare Pages (il sito vivo resta su Vercel).
+name = "righello-nuovo"
+pages_build_output_dir = ".svelte-kit/cloudflare"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# L'anteprima non invia email vere: il modulo contatto gira in prova.
+CONTACT_DRY_RUN = "1"
+SITE_PREVIEW = "1"

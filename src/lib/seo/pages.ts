@@ -28,7 +28,7 @@ const STATIC_PAGES: SitePage[] = [
     path: '/',
     priority: '1.0',
     changefreq: 'weekly',
-    sources: ['src/routes/+page.svelte', 'src/lib/components/FAQ.svelte', 'src/lib/components/home']
+    sources: ['src/routes/+page.svelte', 'src/lib/data/faqs/home.ts', 'src/lib/components/home']
   },
   {
     path: '/servizi',

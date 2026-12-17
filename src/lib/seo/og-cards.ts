@@ -32,8 +32,8 @@ type Fixed = Omit<OgCard, 'path' | 'file'>;
 /** Le pagine che non nascono da un elenco di dati. */
 const FIXED: Record<string, Fixed> = {
   '/': {
-    kicker: 'Righello',
-    title: 'Agenzia marketing a Pordenone e Mestre',
+    kicker: 'Marketing e software',
+    title: 'La tua crescita, inquadrata alla perfezione',
     note: 'Social, advertising, siti web, software e agenti AI',
     accent: agencyAccent
   },

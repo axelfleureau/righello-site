@@ -1,6 +1,5 @@
 <script lang="ts">
   import SectionHead from '../progetti/landing/SectionHead.svelte';
-  import Icon from '../progetti/landing/Icon.svelte';
   import { reveal } from '../progetti/landing/actions';
   import type { Heading, ScopeItem } from './types';
 
@@ -35,25 +34,25 @@
         {/each}
       </ol>
     {:else}
-    <ul class="ss__grid" data-n={items.length}>
+    <ol class="ss__grid" data-n={items.length}>
       {#each items as it, k (it.title)}
         <li class="ss__cell lp-reveal" use:reveal={(k % 3) * 70}>
-          <svelte:element this={it.href ? 'a' : 'div'} class="ss__card lp-card" class:ss__card--link={!!it.href} href={it.href}>
-            <span class="ss__head">
-              {#if it.icon}<span class="ss__icon"><Icon name={it.icon} size={22} /></span>{/if}
+          <svelte:element this={it.href ? 'a' : 'div'} class="ss__card" class:ss__card--link={!!it.href} href={it.href}>
+            <span class="rl-index ss__n" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
+            <span class="ss__body">
               <h3>{it.title}</h3>
+              <p>{it.text}</p>
+              {#if it.terms?.length}
+                <ul class="ss__terms" aria-label="Parole chiave">
+                  {#each it.terms as t}<li>{t}</li>{/each}
+                </ul>
+              {/if}
             </span>
-            <p>{it.text}</p>
-            {#if it.terms?.length}
-              <ul class="ss__terms" aria-label="Parole chiave">
-                {#each it.terms as t}<li>{t}</li>{/each}
-              </ul>
-            {/if}
             {#if it.href}<span class="ss__go" aria-hidden="true">→</span>{/if}
           </svelte:element>
         </li>
       {/each}
-    </ul>
+    </ol>
     {/if}
   </div>
 </section>
@@ -94,59 +93,46 @@
     .rw__go { grid-column: 4; }
   }
 
-  /* ---------- schede (attivita' di un servizio, pagine di agenzia) ---------- */
+  /* ---------- voci di registro (attivita' di un servizio, pagine di agenzia) ----------
+     Prima: griglia di schede arrotondate con tessera-icona. Ora: elenco editoriale a due colonne, numero a
+     margine, filetti fra le voci, nessun riquadro (stile editoriale Righello). */
   .ss__grid {
     margin: clamp(2rem, 4.5vw, 3rem) 0 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: var(--lp-gap);
     grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    border-top: 1px solid var(--lp-line-strong);
   }
-  @media (min-width: 640px) { .ss__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* sei voci in 3x2, nove in 3x3; quattro e cinque restano in due colonne (mai una riga a meta') */
-  @media (min-width: 1000px) {
-    .ss__grid[data-n='6'], .ss__grid[data-n='3'], .ss__grid[data-n='9'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
+  @media (min-width: 900px) { .ss__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  .ss__cell { min-width: 0; display: flex; }
+  .ss__cell { min-width: 0; display: flex; border-bottom: 1px solid var(--lp-line-strong); }
 
   .ss__card {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    column-gap: 0.6rem;
     width: 100%;
-    padding: clamp(1.3rem, 2.2vw, 1.8rem);
+    padding: clamp(1.3rem, 2.4vw, 1.9rem) 0;
     color: inherit;
     text-decoration: none;
-    transition: transform 0.35s var(--lp-ease), border-color 0.35s;
   }
-  .ss__card--link:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--a) 70%, var(--lp-line-strong)); }
+  .ss__n { padding-top: 0.5rem; }
+  .ss__body { display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
+  .ss__card--link:hover h3 { color: color-mix(in srgb, var(--a) 40%, #fff); }
 
-  .ss__icon {
-    display: grid;
-    place-items: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 0.85rem;
-    color: #fff;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--a) 70%, #000), color-mix(in srgb, var(--b) 80%, #000));
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
-  }
-
-  .ss__head { display: flex; flex-direction: column; gap: 0.7rem; }
-  @media (max-width: 639px) { .ss__head { flex-direction: row; align-items: center; gap: 0.9rem; } .ss__card { gap: 0.6rem; padding: 1.1rem 1.2rem; } }
-  .ss__card h3 { margin: 0.2rem 0 0; font-weight: var(--pg-display-weight); font-size: 1.25rem; line-height: 1.15; letter-spacing: var(--pg-display-tracking); }
-  .ss__card p { margin: 0; font-size: 0.96rem; line-height: 1.55; color: var(--lp-ink-2); text-wrap: pretty; }
+  .ss__card h3 { margin: 0; font-weight: 700; font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem); line-height: 1.1; letter-spacing: -0.025em; transition: color 0.25s; }
+  .ss__card p { margin: 0; max-width: 34rem; font-size: 0.97rem; line-height: 1.55; color: var(--lp-ink-2); text-wrap: pretty; }
 
   .ss__terms { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
   .ss__terms li { padding: 0.3rem 0.7rem; border: 1px solid var(--lp-line-strong); border-radius: 999px; font: 500 0.7rem/1.2 var(--lp-label); letter-spacing: 0.04em; color: var(--lp-ink-2); }
 
-  .ss__go { margin-top: auto; padding-top: 0.6rem; font-size: 1.2rem; color: var(--lp-ink-3); transition: transform 0.3s var(--lp-ease), color 0.3s; }
+  .ss__go { align-self: start; padding-top: 0.2rem; font-size: 1.4rem; color: var(--lp-ink-3); transition: transform 0.3s var(--lp-ease), color 0.3s; }
   .ss__card--link:hover .ss__go { transform: translateX(4px); color: #fff; }
 
   @media (prefers-reduced-motion: reduce) {
-    .ss__card, .ss__go, .rw__go { transition: none; }
+    .ss__card h3, .ss__go, .rw__go { transition: none; }
   }
 </style>
