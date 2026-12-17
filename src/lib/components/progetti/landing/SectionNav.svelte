@@ -70,7 +70,7 @@
     scrollbar-width: none;
     border: 1px solid var(--lp-line-strong);
     border-radius: 999px;
-    background: rgba(12, 12, 16, 0.94);
+    background: #0c0c10; /* pieno: con 0,94 il testo che scorre sotto restava leggibile attraverso la barra */
     box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.8);
   }
   .sn__rail::-webkit-scrollbar { display: none; }
