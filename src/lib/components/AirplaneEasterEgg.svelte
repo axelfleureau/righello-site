@@ -634,6 +634,12 @@
   .emoji-float {
     position: absolute;
     font-size: 6rem;
+    /* Un'emoji e' piu' alta dell'interlinea del corpo: senza questo (e senza il margine
+       verticale) il livello composito la taglia sopra e sotto. */
+    display: inline-block;
+    line-height: 1.4;
+    padding-block: 0.25em;
+    overflow: visible;
     opacity: 0;
     will-change: transform, opacity;
     user-select: none;
@@ -645,12 +651,12 @@
 
   .emoji-left { left: 8%; }
   .emoji-right { right: 8%; }
-  .emoji-1 { top: 8%; }
-  .emoji-2 { top: 22%; }
-  .emoji-3 { top: 39%; }
-  .emoji-4 { top: 56%; }
-  .emoji-5 { top: 73%; }
-  .emoji-6 { top: 90%; }
+  .emoji-1 { top: calc((100% - 1.9em) * 0.02); }
+  .emoji-2 { top: calc((100% - 1.9em) * 0.2); }
+  .emoji-3 { top: calc((100% - 1.9em) * 0.4); }
+  .emoji-4 { top: calc((100% - 1.9em) * 0.6); }
+  .emoji-5 { top: calc((100% - 1.9em) * 0.8); }
+  .emoji-6 { top: calc((100% - 1.9em) * 0.98); }
 
   .scroll-wrapper {
     position: relative;
@@ -1061,6 +1067,11 @@
    * runs. Default top-gradient is 120px (31% of 390px) which covers final-text *
    * at top:22% (86px) — it gets faded out by its own gradient overlay.         *
    * Fix: shrink gradients, adjust text positions, compact font sizes.           */
+  /* Dimensione legata all'altezza della zona (70-80 vh): a 8-10 rem e 6 emoji, l'ultima
+     usciva dal fondo e veniva coperta dalla sezione seguente (tagliata sopra e sotto). Va dopo i
+     breakpoint di larghezza per vincere su di loro. */
+  .emoji-float { font-size: clamp(3.4rem, 11vh, 8rem); }
+
   @media (max-height: 500px) {
     .easter-egg-blend {
       height: 60px;
