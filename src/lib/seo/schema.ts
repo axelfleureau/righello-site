@@ -275,6 +275,7 @@ const APP_CATEGORY: Record<string, string> = {
   canale77: 'EntertainmentApplication',
   rigcast: 'MultimediaApplication',
   perigscope: 'UtilitiesApplication',
+  kotoba: 'EducationalApplication',
   'gusto-raffinato': 'LifestyleApplication',
   lumis: 'MultimediaApplication'
 };

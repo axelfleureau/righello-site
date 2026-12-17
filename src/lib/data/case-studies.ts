@@ -92,6 +92,14 @@ const phonesBuffr = [
 
 // Schermate vere dell'app (build di sviluppo sul simulatore, 12/11/2026): la prova senza Mac usa il Mac finto dell'app.
 // [0] centro, [1] sinistra, [3] destra ([2] non e' usata: serve almeno 4 voci).
+// Schermate vere dell'app (simulatore, build di dicembre 2026). [0] centro, [1] sinistra, [3] destra ([2] non usata).
+const phonesKotoba = [
+  '/progetti/landing/kotoba/lezione.webp',
+  '/progetti/landing/kotoba/percorso.webp',
+  '/progetti/landing/kotoba/esito.webp',
+  '/progetti/landing/kotoba/tabelle.webp',
+];
+
 const phonesPerigscope = [
   '/progetti/landing/perigscope/prova-senza-mac.webp',
   '/progetti/landing/perigscope/benvenuto.webp',
@@ -279,6 +287,35 @@ export const caseStudies: CaseStudy[] = [
       title: 'Tetha: software per scadenze e documenti del cantiere',
       description:
         'Tetha legge i documenti scansionati dal telefono, avvisa trenta giorni prima di ogni scadenza e prepara il dossier per imprese edili e subappaltatori.',
+    },
+  },
+  {
+    id: 'kotoba',
+    name: 'Kotoba',
+    sector: 'App per imparare il giapponese',
+    category: 'digital',
+    kind: 'app',
+    status: { tone: 'beta', label: 'App iPhone in prova' },
+    platform: ['iPhone'],
+    audience: 'Chi parla italiano e vuole leggere il giapponese partendo da zero',
+    accent: ['#C8102E', '#2F6B43'],
+    headline: 'Una foglia alla volta.',
+    text:
+      'Hiragana e katakana con trucchi per ricordarli pensati per chi parla italiano, parole di base, note di grammatica e un ripasso che torna sui segni al momento giusto. Tutto sul telefono: niente account, niente server.',
+    focus: ['Hiragana e katakana', 'Mnemonici in italiano', 'Ripasso spaziato', 'Pronuncia con voce giapponese'],
+    icon: '/progetti/icons/kotoba.webp',
+    image: '/progetti/landing/kotoba/lezione.webp',
+    imagePosition: 'center top',
+    stage: {
+      type: 'phones',
+      src: phonesKotoba[0],
+      alt: 'Kotoba: una lezione di hiragana con il trucco per ricordare il segno, il percorso, l’esito della lezione e le tabelle',
+      screens: phonesKotoba,
+    },
+    seo: {
+      title: 'Kotoba: imparare il giapponese partendo dall’italiano',
+      description:
+        'Kotoba insegna hiragana e katakana con trucchi per chi parla italiano, parole di base e ripasso spaziato. Tutto sul telefono, senza account. App in prova.',
     },
   },
   {
