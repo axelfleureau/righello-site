@@ -49,6 +49,12 @@ const FIXED: Record<string, Fixed> = {
     note: 'Social, advertising, siti web e agenti AI per le aziende del Friuli-Venezia Giulia',
     accent: agencyAccent
   },
+  '/marketing-hotel-friuli': {
+    kicker: 'Hospitality',
+    title: 'Marketing per hotel',
+    note: 'Foto, video, social, advertising e siti per strutture ricettive in FVG e Veneto',
+    accent: agencyAccent
+  },
   '/agenzia-marketing-mestre': {
     kicker: 'Agenzia',
     title: 'Agenzia marketing a Mestre',

@@ -53,6 +53,12 @@ const STATIC_PAGES: SitePage[] = [
     sources: ['src/routes/bando-intelligenza-artificiale-fvg-2026/+page.svelte']
   },
   {
+    path: '/marketing-hotel-friuli',
+    priority: '0.9',
+    changefreq: 'monthly',
+    sources: ['src/routes/marketing-hotel-friuli/+page.svelte', SERVICE_DATA]
+  },
+  {
     path: '/incentivi-hospitality-fvg-2026',
     priority: '0.8',
     changefreq: 'monthly',

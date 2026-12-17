@@ -175,6 +175,7 @@ export const footerColumns: FooterColumn[] = [
       { href: '/agenzia-marketing-mestre', label: 'Agenzia a Mestre' },
       ...softwareHouseLinks.map(({ href, label }) => ({ href, label })),
       { href: '/bando-intelligenza-artificiale-fvg-2026', label: 'Bando AI Friuli-Venezia Giulia' },
+      { href: '/marketing-hotel-friuli', label: 'Marketing per hotel' },
       { href: '/incentivi-hospitality-fvg-2026', label: 'Incentivi per hotel in FVG' },
     ],
   },
