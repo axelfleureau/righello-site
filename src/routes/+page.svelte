@@ -120,7 +120,7 @@
 
 <SeoHead
   path="/"
-  title="Righello | Marketing e software a Pordenone e Mestre"
+  title="Agenzia marketing e software house a Pordenone e Mestre"
   description="Studio digitale a Pordenone e Mestre: marketing, social, advertising, siti web, app e software su misura, agenti AI per aziende in Friuli-Venezia Giulia e Veneto."
   imageAlt="Righello, studio digitale a Pordenone e Mestre: marketing, siti web, app, software e agenti AI"
 />
