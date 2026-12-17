@@ -5,7 +5,7 @@
 
 <div class="iframe-wrapper">
   <iframe
-    src="https://la-busa-del-sauc.vercel.app"
+    src="https://busadelsauc.wearerighello.com"
     title="La Busa del Sauc"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen
