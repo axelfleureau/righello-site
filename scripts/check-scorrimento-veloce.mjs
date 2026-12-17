@@ -1,0 +1,121 @@
+/**
+ * Prova di stress: chi arriva sul sito e comincia subito a scorrere in fretta, con rete e CPU lente.
+ *
+ *   PLAYWRIGHT_PATH=<node_modules/playwright> node scripts/check-scorrimento-veloce.mjs https://nuovo.wearerighello.com [--solo=/]
+ *
+ * Per ogni formato (iPhone Duo aperto 550x910, iPhone 390x780, desktop 1440x900):
+ *  1. apre la pagina con rete lenta e CPU rallentata (4x) e, SENZA aspettare il caricamento, scorre a raffiche
+ *     avanti e indietro (salti di 900-1800 px ogni 25 ms);
+ *  2. aspetta che il sito sia pronto, poi si ferma in 24 punti della pagina;
+ *  3. in ogni punto cerca testi che si sovrappongono (rettangoli di righe diverse che si coprono per oltre
+ *     il 35 % del piu' piccolo) e errori in console.
+ * Esce con 1 se trova sovrapposizioni o errori. Emulato: non prova l'inerzia vera del dito.
+ */
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+
+const base = (process.argv[2] || 'http://localhost:8788').replace(/\/$/, '');
+const only = process.argv.find((a) => a.startsWith('--solo='))?.slice(7) ?? '/';
+const FORMATS = [
+  { id: 'duo', w: 550, h: 910, touch: true },
+  { id: 'iphone', w: 390, h: 780, touch: true },
+  { id: 'desktop', w: 1440, h: 900, touch: false },
+];
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  headless: true,
+});
+const problems = [];
+try {
+  for (const f of FORMATS) {
+    const ctx = await browser.newContext({ viewport: { width: f.w, height: f.h }, isMobile: f.touch && f.w < 800, hasTouch: f.touch });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 400 * 1024, uploadThroughput: 200 * 1024 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await page.goto(base + only, { waitUntil: 'commit' });
+    await page.waitForTimeout(1200);
+    for (let i = 0; i < 40; i++) {
+      await page.evaluate((y) => window.scrollBy(0, y), 900 + Math.random() * 900).catch(() => {});
+      await page.waitForTimeout(25);
+    }
+    for (let i = 0; i < 25; i++) {
+      await page.evaluate(() => window.scrollBy(0, -1400)).catch(() => {});
+      await page.waitForTimeout(20);
+    }
+    await page.waitForLoadState('load', { timeout: 90000 }).catch(() => {});
+    await page.waitForTimeout(4000);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    await page.addStyleTag({ content: '#iubenda-cs-banner{display:none!important}' });
+    const H = await page.evaluate(() => document.documentElement.scrollHeight);
+    const stops = 24;
+    for (let s = 0; s < stops; s++) {
+      const y = Math.round(((H - f.h) * s) / (stops - 1));
+      // arrivo veloce: due salti e poi fermo
+      await page.evaluate((yy) => window.scrollTo(0, yy), Math.max(0, y - 600));
+      await page.waitForTimeout(30);
+      await page.evaluate((yy) => window.scrollTo(0, yy), y);
+      await page.waitForTimeout(500);
+      const hits = await page.evaluate(() => {
+        const rects = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+          const t = n.textContent.trim();
+          if (t.length < 2) continue;
+          const el = n.parentElement;
+          if (!el || el.closest('script,style,svg,[aria-hidden="true"],.sr-only,#iubenda-cs-banner,.mf__marquee,.partners-strip,header,.rl-scroll-rail')) continue;
+          const cs = getComputedStyle(el);
+          if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.05) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const r of range.getClientRects()) {
+            if (r.width < 6 || r.height < 6) continue;
+            if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+            // clip dai genitori con overflow nascosto (le maschere delle parole)
+            let clipped = false;
+            for (let a = el; a && a !== document.body; a = a.parentElement) {
+              const o = getComputedStyle(a);
+              if (/(hidden|clip)/.test(o.overflow + o.overflowY)) {
+                const ar = a.getBoundingClientRect();
+                if (r.bottom <= ar.top + 1 || r.top >= ar.bottom - 1 || r.right <= ar.left + 1 || r.left >= ar.right - 1) { clipped = true; break; }
+              }
+            }
+            if (clipped) continue;
+            rects.push({ r, el, t: t.slice(0, 28) });
+          }
+        }
+        const out = [];
+        for (let i = 0; i < rects.length; i++) {
+          for (let j = i + 1; j < rects.length; j++) {
+            const a = rects[i], b = rects[j];
+            if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+            const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+            const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+            if (w <= 0 || h <= 0) continue;
+            const small = Math.min(a.r.width * a.r.height, b.r.width * b.r.height);
+            if ((w * h) / small > 0.35) out.push(`"${a.t}" x "${b.t}"`);
+          }
+        }
+        return [...new Set(out)].slice(0, 4);
+      });
+      for (const h of hits) problems.push(`${f.id} y=${y}: sovrapposizione ${h}`);
+    }
+    for (const e of errors) problems.push(`${f.id}: errore ${e}`);
+    await ctx.close();
+  }
+} finally {
+  await browser.close();
+}
+
+if (problems.length) {
+  console.error(`${problems.length} problemi:\n` + problems.join('\n'));
+  process.exit(1);
+}
+console.log('Scorrimento veloce: nessun problema.');

@@ -23,7 +23,7 @@
   // di metodo con l'onesta' come garanzia. Niente esiti promessi.
   const statements = [
     { html: 'Spendi in contenuti e annunci. A fine mese ti chiedi <em>cosa ha portato davvero richieste</em>.' },
-    { html: 'Noi costruiamo anche <em>software e app nostri</em>: sappiamo cosa succede dietro un clic.' },
+    { html: 'Noi costruiamo anche <em>software e app nostri:</em> sappiamo cosa succede dietro un clic.' },
     { html: 'Per questo misuriamo dal clic alla richiesta. E dove i dati non arrivano, <em>te lo diciamo</em>.' },
   ];
   const words = ['Marketing', 'Software', 'App', 'Agenti AI', 'Regia TV', 'Siti web'];
@@ -41,8 +41,23 @@
 
       const ctx = gsap.context(() => {
         const lines = gsap.utils.toArray<HTMLElement>('.mf__line', root);
-        const splits = lines.map((l) => SplitText.create(l, { type: 'words', mask: 'words' }));
-        splits.slice(1).forEach((s) => gsap.set(s.words, { yPercent: 100 }));
+        let lastP = -1;
+        let lastKnown: number | undefined;
+        let reapply: (() => void) | null = null;
+        // `autoSplit`: se il testo va a capo in un altro punto (font che arriva dopo, rotazione, cerniera
+        // aperta/chiusa) le parole si ridividono da sole; `onSplit` rimette subito lo stato giusto.
+        const splits = lines.map((l) =>
+          SplitText.create(l, {
+            type: 'words',
+            mask: 'words',
+            maskClass: 'mf__m',
+            autoSplit: true,
+            onSplit: () => {
+              lastP = -1;
+              reapply?.();
+            },
+          })
+        );
 
         // ogni parola parte un po' dopo la precedente e si sovrappone alle vicine: il cambio scorre, non scatta
         const overlap = 3;
@@ -55,20 +70,38 @@
           if (phase >= end) return 1;
           return (phase - start) / (end - start);
         };
-        const swap = (out: { words: Element[] }, inn: { words: Element[] }, phase: number) => {
-          out.words.forEach((w, i) => gsap.set(w, { yPercent: wordProgress(phase, i, out.words.length) * 100 }));
-          inn.words.forEach((w, i) => gsap.set(w, { yPercent: 100 - wordProgress(phase, i, inn.words.length) * 100 }));
-        };
+        // fase 0-0.5: la frase che esce; 0.5-1: quella che entra. Mai insieme: due frasi nello stesso
+        // riquadro si sovrapporrebbero (era il difetto su schermi stretti, dove vanno a capo in modo diverso)
+        const half = (n: number) => Math.min(1, Math.max(0, n));
+        const out = (sp: { words: Element[] }, phase: number) =>
+          sp.words.forEach((w, i) => gsap.set(w, { yPercent: -wordProgress(half(phase * 2), i, sp.words.length) * 100 }));
+        const inn = (sp: { words: Element[] }, phase: number) =>
+          sp.words.forEach((w, i) => gsap.set(w, { yPercent: 100 - wordProgress(half(phase * 2 - 1), i, sp.words.length) * 100 }));
+        // chi e' uscito sale (-100) e chi deve ancora arrivare aspetta sotto (+100): le due frasi non si incrociano mai
+        const gone = (sp: { words: Element[] }) => gsap.set(sp.words, { yPercent: -100 });
+        const waiting = (sp: { words: Element[] }) => gsap.set(sp.words, { yPercent: 100 });
+        // ogni chiamata scrive lo stato di TUTTE e tre le frasi: uno scorrimento veloce che salta fotogrammi
+        // non puo' lasciare una frase a meta' (era la sovrapposizione dei testi)
         const apply = (p: number) => {
+          lastKnown = p;
           if (p <= 0.5) {
-            swap(splits[0], splits[1], p / 0.5);
+            out(splits[0], p / 0.5);
+            inn(splits[1], p / 0.5);
+            waiting(splits[2]);
             step = 0;
           } else {
-            gsap.set(splits[0].words, { yPercent: 100 });
-            swap(splits[1], splits[2], (p - 0.5) / 0.5);
+            gone(splits[0]);
+            out(splits[1], (p - 0.5) / 0.5);
+            inn(splits[2], (p - 0.5) / 0.5);
             step = p > 0.75 ? 2 : 1;
           }
         };
+        reapply = () => {
+          if (typeof lastKnown === 'number') apply(lastKnown);
+        };
+        apply(0);
+        // da qui le frasi sono sotto il controllo di GSAP: il CSS smette di nascondere la 2 e la 3
+        root.classList.add('is-ready');
 
         // Il progresso si legge dal rettangolo VERO della sezione a ogni fotogramma (solo mentre e' in vista):
         // un trigger misurato una volta parte in anticipo se l'apertura sopra cambia altezza dopo il caricamento.
@@ -77,7 +110,6 @@
         io.observe(root);
 
         Array.from(track.children).forEach((it) => track.appendChild(it.cloneNode(true)));
-        let lastP = -1;
         let lastY = window.scrollY;
         let velocity = 0;
         let x = 0;
@@ -147,14 +179,17 @@
     top: 0;
     height: 100svh;
     display: grid;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: auto 1fr auto;
     padding: clamp(5.5rem, 9vw, 7rem) var(--container-padding) 0;
     overflow: hidden;
   }
+  /* il contatore sta nel flusso: la frase non puo' mai finirgli sopra, qualunque sia la sua altezza */
   .mf__count {
-    position: absolute;
-    top: clamp(5.5rem, 9vw, 7rem);
-    left: var(--container-padding);
+    margin: 0 auto 0 0;
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-bottom: clamp(1.5rem, 4vh, 3rem);
   }
   .mf__stack {
     display: grid;
@@ -162,6 +197,10 @@
     max-width: var(--container-max);
     width: 100%;
     margin: 0 auto;
+  }
+  /* prima che GSAP prenda il controllo, si vede solo la prima frase: mai tre frasi sovrapposte */
+  .mf:not(.is-ready) .mf__line:not(:first-child) {
+    visibility: hidden;
   }
   .mf__line {
     grid-area: 1 / 1;
@@ -176,6 +215,19 @@
     .mf__line {
       font-size: 2.75rem;
     }
+  }
+  /* schermi stretti e alti: la frase parte subito sotto il contatore, non al centro di un vuoto */
+  @media (max-width: 900px) {
+    .mf__stack {
+      align-items: start;
+      padding-top: clamp(0.5rem, 5vh, 3rem);
+    }
+  }
+  /* la maschera di ogni parola ha la stessa interlinea del titolo (e un poco di margine: non taglia le discendenti) */
+  .mf__line :global(.mf__m) {
+    line-height: inherit;
+    padding-block: 0.08em;
+    margin-block: -0.08em;
   }
   .mf__line :global(em) {
     font-style: normal;
@@ -221,6 +273,9 @@
       position: static;
       height: auto;
       padding-bottom: 2rem;
+    }
+    .mf__stage {
+      grid-template-rows: auto;
     }
     .mf__count {
       display: none;
