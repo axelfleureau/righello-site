@@ -4,6 +4,12 @@ import { env } from '$env/dynamic/private';
 
 const COOKIE_NAME = 'righello_admin';
 
+/**
+ * Senza `ADMIN_SECRET_KEY` l'area riservata e' CHIUSA: prima il token era l'hash di «righello_admin_undefined», quindi
+ * chiunque poteva falsificarlo dove la chiave mancava (anteprime). Ora nessuna password e nessun cookie sono validi.
+ */
+const hasKey = () => typeof env.ADMIN_SECRET_KEY === 'string' && env.ADMIN_SECRET_KEY.length >= 16;
+
 function computeToken(): string {
   return createHash('sha256')
     .update(`righello_admin_${env.ADMIN_SECRET_KEY}`)
@@ -11,7 +17,7 @@ function computeToken(): string {
 }
 
 export function checkAdminPassword(password: string): boolean {
-  return password === env.ADMIN_SECRET_KEY;
+  return hasKey() && password === env.ADMIN_SECRET_KEY;
 }
 
 export function getAdminToken(): string {
@@ -19,6 +25,7 @@ export function getAdminToken(): string {
 }
 
 export function isAdminAuthenticated(cookies: { get: (name: string) => string | undefined }): boolean {
+  if (!hasKey()) return false;
   const token = cookies.get(COOKIE_NAME);
   if (!token) return false;
   return token === computeToken();

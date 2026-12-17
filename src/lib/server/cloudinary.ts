@@ -1,12 +1,19 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { env } from '$env/dynamic/private';
 
-cloudinary.config({
-  cloud_name: env.CLOUDINARY_CLOUD_NAME,
-  api_key: env.CLOUDINARY_API_KEY,
-  api_secret: env.CLOUDINARY_API_SECRET,
-  secure: true,
-});
+/**
+ * Configurazione letta a ogni chiamata, non all'importazione del modulo: su Cloudflare
+ * `$env/dynamic/private` e' vuoto finche' non arriva una richiesta, e una configurazione
+ * fissata all'avvio resterebbe senza nome, chiave e segreto (video tutti di ripiego).
+ */
+function configure() {
+  cloudinary.config({
+    cloud_name: env.CLOUDINARY_CLOUD_NAME,
+    api_key: env.CLOUDINARY_API_KEY,
+    api_secret: env.CLOUDINARY_API_SECRET,
+    secure: true,
+  });
+}
 
 export type VideoSection = 'hero' | 'showcase' | 'reels' | 'testimonials';
 
@@ -39,24 +46,14 @@ function parseContext(context: unknown): Record<string, string> {
   return obj as Record<string, string>;
 }
 
+// URL costruiti a mano: `cloudinary.url()` dell'SDK usa `__dirname` e non funziona su Cloudflare Workers.
+// Stessa forma che produce l'SDK (verificata sul sito pubblicato).
 function buildVideoUrl(publicId: string): string {
-  return cloudinary.url(publicId, {
-    resource_type: 'video',
-    format: 'mp4',
-    quality: 'auto',
-    fetch_format: 'auto',
-  });
+  return `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/video/upload/f_auto,q_auto/v1/${publicId}.mp4`;
 }
 
 function buildThumbnailUrl(publicId: string): string {
-  return cloudinary.url(publicId, {
-    resource_type: 'video',
-    format: 'jpg',
-    quality: 80,
-    width: 800,
-    crop: 'fill',
-    start_offset: '0',
-  });
+  return `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/video/upload/c_fill,q_80,so_0,w_800/v1/${publicId}.jpg`;
 }
 
 export async function getVideosBySection(section: VideoSection): Promise<CloudinaryVideo[]> {
@@ -64,14 +61,25 @@ export async function getVideosBySection(section: VideoSection): Promise<Cloudin
     return [];
   }
 
+  configure();
   try {
     const folder = `righello/${section}`;
-    const result = await cloudinary.search
-      .expression(`folder:${folder}/* AND (resource_type:video OR resource_type:image)`)
-      .with_field('context')
-      .sort_by('created_at', 'desc')
-      .max_results(50)
-      .execute();
+    // `fetch` e non l'SDK: l'SDK usa `https.request`, non disponibile su Cloudflare Workers
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/resources/search`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        authorization: `Basic ${btoa(`${env.CLOUDINARY_API_KEY}:${env.CLOUDINARY_API_SECRET}`)}`,
+      },
+      body: JSON.stringify({
+        expression: `folder:${folder}/* AND (resource_type:video OR resource_type:image)`,
+        with_field: ['context'],
+        sort_by: [{ created_at: 'desc' }],
+        max_results: 50,
+      }),
+    });
+    if (!res.ok) throw new Error(`Cloudinary search ${res.status}`);
+    const result = (await res.json()) as { resources?: Record<string, unknown>[] };
 
     if (!result.resources || result.resources.length === 0) return [];
 
@@ -137,6 +145,7 @@ export async function updateVideoMetadata(
 
   // Try video first, fall back to image (YouTube placeholders are stored as images)
   try {
+    configure();
     await cloudinary.uploader.add_context(context, [publicId], { resource_type: 'video' });
   } catch {
     await cloudinary.uploader.add_context(context, [publicId], { resource_type: 'image' });
@@ -146,6 +155,7 @@ export async function updateVideoMetadata(
 export async function deleteVideo(publicId: string): Promise<void> {
   // cloudinary.uploader.destroy returns { result: 'ok' | 'not found' } — it does NOT throw
   // for 'not found'. We must check the result explicitly and retry with 'image' if needed.
+  configure();
   const videoResult = await cloudinary.uploader.destroy(publicId, {
     resource_type: 'video',
     invalidate: true,
