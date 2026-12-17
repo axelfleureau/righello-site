@@ -4,7 +4,7 @@ export const homeFaqs: Faq[] = [
   {
     question: 'Cosa fa Righello?',
     answer:
-      "Righello è un'agenzia marketing e digitale a Pordenone e Mestre che realizza siti web, software su misura, campagne advertising, contenuti foto e video, strategie social e automazioni per aziende. Opera come partner unico per comunicazione, sviluppo e crescita digitale — dalla strategia all'esecuzione."
+      "Righello è un'agenzia di marketing e una software house, con sedi a Pordenone e Mestre. Ti aiutiamo a farti trovare, a farti scegliere e a ricevere richieste: contenuti, campagne, siti web, app, software su misura e automazioni, dalla strategia alla consegna, con un solo team."
   },
   {
     question: 'Dove lavora Righello?',
@@ -27,7 +27,7 @@ export const homeFaqs: Faq[] = [
     question: 'Quanto tempo ci vuole per vedere i primi risultati?',
     structured: false,
     answer:
-      'I primi miglioramenti si vedono dai 3 mesi. In questo periodo costruiamo le fondamenta: strategia, contenuti, campagne ottimizzate e tracking. Dopo i primi 3 mesi i risultati crescono in modo progressivo e misurabile mese dopo mese.'
+      'Di solito i primi miglioramenti si vedono dai 3 mesi. All’inizio costruiamo le fondamenta: strategia, contenuti, campagne e tracciamento, per sapere da dove arriva ogni richiesta. Poi si migliora un passo alla volta, e ogni mese il report ti dice cosa è cambiato.'
   },
   {
     question: 'Quanto costa lavorare con Righello?',
@@ -39,13 +39,13 @@ export const homeFaqs: Faq[] = [
     question: 'Cosa rende Righello diversa da una normale agenzia grafica?',
     structured: false,
     answer:
-      "Righello non si ferma all'estetica. Costruisce sistemi digitali completi: siti che convertono, software che automatizzano processi, contenuti che generano engagement, campagne con ROAS tracciabile. Il team gestisce l'intero ciclo — strategia, design, sviluppo, produzione, distribuzione — senza esternalizzare."
+      "Un’agenzia grafica ti consegna belle immagini. Noi ci chiediamo cosa succede dopo: se qualcuno scrive, compra, prenota. Per questo mettiamo nello stesso team strategia, design, sviluppo, produzione e campagne, e costruiamo anche software nostro: sappiamo cosa succede dietro un clic."
   },
   {
     question: 'Come funziona il processo di onboarding?',
     structured: false,
     answer:
-      "Iniziamo con una call conoscitiva gratuita. Analizziamo la situazione attuale, gli obiettivi e il mercato. Prepariamo una proposta personalizzata con roadmap e KPI chiari. Una volta approvata, si parte con l'implementazione. Ogni cliente ha un account manager dedicato come punto di riferimento unico."
+      "Si parte da una call gratuita: ci racconti dove sei e dove vuoi arrivare, noi guardiamo situazione attuale, mercato e obiettivi. Poi ricevi una proposta scritta con piano e indicatori chiari. Una volta approvata si parte, e parli con chi fa il lavoro: un unico riferimento per tutto il progetto."
   },
   {
     question: 'Lavorate con aziende di ogni dimensione?',
@@ -56,6 +56,6 @@ export const homeFaqs: Faq[] = [
   {
     question: 'Posso disdire in qualsiasi momento?',
     answer:
-      'Nessun vincolo rigido: la flessibilità è un valore per noi. Chiediamo però di considerare che ogni collaborazione viene pianificata con mesi di anticipo — strategie, contenuti, materiali — perché il nostro lavoro riguarda come la tua azienda si presenta ai clienti. Prima di qualsiasi decisione, preferiamo sempre un confronto diretto: le migliori soluzioni nascono dal dialogo.'
+      'Nessun vincolo rigido: puoi interrompere quando vuoi. Ti chiediamo però di considerare che ogni collaborazione si pianifica con qualche mese di anticipo, tra strategia, contenuti e materiali, perché riguarda come la tua azienda si presenta ai clienti. Prima di decidere preferiamo parlarne: spesso basta cambiare una cosa, non tutto.'
   }
 ];
