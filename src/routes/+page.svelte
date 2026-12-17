@@ -199,8 +199,9 @@
     </div>
   </RevealOnScroll>
 
+  <!-- Solo clienti con il logo vero: un nome scritto in testo fra i marchi stona. Chi non ha ancora il file resta in `clients` (projects.ts) e rientra appena c'e'. -->
   <LogoCarousel
-    items={clients}
+    items={clients.filter((c) => c.logo)}
     speed={60}
     pauseOnHover={true}
     scaleOnHover={true}
