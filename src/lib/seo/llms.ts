@@ -9,7 +9,7 @@ import { caseStudies, caseStudyHref, kindLabels, type CaseStudy } from '../data/
 import { CONTACT, formatPhone } from '../data/contact';
 import { bandoFaqs } from '../data/faqs/bando';
 import { incentiviHospitalityFaqs } from '../data/faqs/incentivi-hospitality';
-import { hotelFaqs } from '../data/faqs/hotel';
+import { extraLandings } from '../data/extra-landings';
 import { INCENTIVES_PATH, informationDate as incentivesDate } from '../data/incentivi-hospitality';
 import { contactFaqs } from '../data/faqs/contact';
 import { homeFaqs } from '../data/faqs/home';
@@ -99,7 +99,7 @@ ${link('Bando Intelligenza Artificiale FVG 2026', BANDO, 'Guida al bando regiona
 
 ## Strutture ricettive
 
-${link('Marketing per hotel in FVG e Veneto', '/marketing-hotel-friuli', 'Foto, video, social, advertising e siti per hotel, resort e strutture ricettive: più richieste dirette, misurate mese per mese.')}
+${extraLandings.map((l) => link(l.name, l.path, l.summary)).join('\n')}
 ${link('Incentivi per hotel e strutture ricettive in FVG', INCENTIVES_PATH, `Voucher TUReSTA, Fondo turismo e bandi digitali, con stato verificato al ${incentivesDate}, calcolo dell'incentivo e fonti ufficiali della Regione.`)}
 
 ## Prodotti di Righello
@@ -212,7 +212,7 @@ ${section('Servizi', servizi)}
 ${section('Software house', software)}
 ${section('Pagine per zona', zone)}
 
-${section(`Marketing per hotel (${url('/marketing-hotel-friuli')})`, qa(hotelFaqs))}
+${extraLandings.map((l) => section(`${l.name} (${url(l.path)})`, qa(l.faqs))).join('\n\n')}
 ${section('Prodotti e lavori, con lo stato vero di ognuno', progetti)}
 ${section('BUFFR: domande frequenti', qa(buffrFaqs))}
 ${section(`Bando Intelligenza Artificiale FVG 2026 (${url(BANDO)})`, qa(bandoFaqs))}

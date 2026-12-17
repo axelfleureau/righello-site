@@ -59,6 +59,12 @@ const STATIC_PAGES: SitePage[] = [
     sources: ['src/routes/marketing-hotel-friuli/+page.svelte', SERVICE_DATA]
   },
   {
+    path: '/gestionali-su-misura',
+    priority: '0.9',
+    changefreq: 'monthly',
+    sources: ['src/routes/gestionali-su-misura/+page.svelte', 'src/lib/data/faqs/gestionali.ts', SERVICE_DATA]
+  },
+  {
     path: '/incentivi-hospitality-fvg-2026',
     priority: '0.8',
     changefreq: 'monthly',

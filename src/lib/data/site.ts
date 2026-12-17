@@ -176,6 +176,7 @@ export const footerColumns: FooterColumn[] = [
       ...softwareHouseLinks.map(({ href, label }) => ({ href, label })),
       { href: '/bando-intelligenza-artificiale-fvg-2026', label: 'Bando AI Friuli-Venezia Giulia' },
       { href: '/marketing-hotel-friuli', label: 'Marketing per hotel' },
+      { href: '/gestionali-su-misura', label: 'Gestionali su misura' },
       { href: '/incentivi-hospitality-fvg-2026', label: 'Incentivi per hotel in FVG' },
     ],
   },

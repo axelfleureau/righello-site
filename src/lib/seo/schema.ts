@@ -33,7 +33,7 @@ import { contactFaqs } from '../data/faqs/contact';
 import { homeFaqs } from '../data/faqs/home';
 import { mestreFaqs } from '../data/faqs/mestre';
 import { pordenoneFaqs } from '../data/faqs/pordenone';
-import { hotelFaqs } from '../data/faqs/hotel';
+import { extraLandings } from '../data/extra-landings';
 import type { Faq } from '../data/faqs/types';
 import {
   faqsForService,
@@ -228,13 +228,11 @@ function serviceNode(s: ServiceDetail): Node {
   };
 }
 
-const HOTEL_PATH = '/marketing-hotel-friuli';
-
 /** Le pagine per citta': un servizio con la sua zona, che rimanda ai quattro servizi. */
 const AGENCY_AREAS: Record<string, string[]> = {
   '/agenzia-marketing-pordenone': ['Pordenone', 'Friuli-Venezia Giulia'],
   '/agenzia-marketing-mestre': ['Mestre', 'Venezia', 'Veneto'],
-  [HOTEL_PATH]: ['Friuli-Venezia Giulia', 'Veneto']
+  ...Object.fromEntries(extraLandings.map((l) => [l.path, l.areas]))
 };
 
 function agencyServiceNode(path: string, name: string): Node {
@@ -445,10 +443,11 @@ function trailFor(path: string): Array<{ name: string; path: string }> {
       { name: 'Servizi', path: '/servizi' },
       { name: software.name, path }
     ];
-  if (path === HOTEL_PATH)
+  const extra = extraLandings.find((l) => l.path === path);
+  if (extra)
     return [
       { name: 'Servizi', path: '/servizi' },
-      { name: 'Marketing per hotel', path }
+      { name: extra.name, path }
     ];
   const local = localLandingLinks.find((l) => l.href === path);
   if (local)
@@ -495,8 +494,9 @@ function nodesFor(path: string): Node[] {
       agencyServiceNode(path, label),
       faq(path === '/agenzia-marketing-mestre' ? mestreFaqs : pordenoneFaqs)
     );
-  } else if (path === HOTEL_PATH) {
-    out.push(agencyServiceNode(path, 'Marketing per hotel e strutture ricettive'), faq(hotelFaqs));
+  } else if (extraLandings.some((l) => l.path === path)) {
+    const l = extraLandings.find((x) => x.path === path)!;
+    out.push(agencyServiceNode(path, l.name), faq(l.faqs));
   } else if (path === '/buffr') {
     out.push(softwareNode(getCaseStudyBySlug('buffr')!, path), faq(buffrFaqs));
   } else if (softwareHousePages.some((p) => p.path === path)) {

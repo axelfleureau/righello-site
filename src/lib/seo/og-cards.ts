@@ -55,6 +55,12 @@ const FIXED: Record<string, Fixed> = {
     note: 'Foto, video, social, advertising e siti per strutture ricettive in FVG e Veneto',
     accent: agencyAccent
   },
+  '/gestionali-su-misura': {
+    kicker: 'Software su misura',
+    title: 'Gestionali su misura',
+    note: 'Web app e app per iPhone costruite sul modo di lavorare della tua azienda',
+    accent: agencyAccent
+  },
   '/agenzia-marketing-mestre': {
     kicker: 'Agenzia',
     title: 'Agenzia marketing a Mestre',
