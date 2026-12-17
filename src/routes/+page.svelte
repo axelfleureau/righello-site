@@ -91,6 +91,8 @@
     { name: 'Al Bassotto',            logo: '/logos/al-bassotto.png' },
     { name: 'Civico 19',              logo: '/logos/civico-19.png' },
     { name: 'Caffè Centrale',         logo: '/logos/caffe-centrale.png' },
+    { name: 'Level Up',               logo: '/logos/level-up.png' },
+    { name: 'Dance Life',             logo: '/logos/dance-life.png' },
   ];
 
   const processSteps = [
