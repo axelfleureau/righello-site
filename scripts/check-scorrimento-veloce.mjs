@@ -114,7 +114,11 @@ try {
             const cy = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
             const top = document.elementFromPoint(cx, cy);
             if (!top || !(top === el || el.contains(top) || top.contains(el))) continue;
-            rects.push({ r, el, t: t.slice(0, 28) });
+            // il riquadro di una riga include lo spazio sopra e sotto le lettere (specie nei titoli giganti):
+            // si restringe al 60 % centrale, dove stanno i segni veri
+            const pad = r.height * 0.2;
+            const rr = { left: r.left, right: r.right, top: r.top + pad, bottom: r.bottom - pad, width: r.width, height: r.height - pad * 2 };
+            rects.push({ r: rr, el, t: t.slice(0, 28) });
           }
         }
         const out = [];
