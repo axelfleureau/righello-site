@@ -44,6 +44,14 @@ ${FONT(400, 'Regular')}${FONT(500, 'Medium')}${FONT(700, 'Bold')}${FONT(900, 'Bl
 html,body{width:1200px;height:630px;background:#050505;overflow:hidden}
 body{position:relative;color:#fff;font-family:'Degular',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .glow{position:absolute;border-radius:50%;filter:blur(110px)}
+.paper{position:absolute;inset:0;pointer-events:none;
+  background:
+   linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px) 0 0/192px 192px,
+   linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px) 0 0/192px 192px,
+   linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/48px 48px,
+   linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask-image:radial-gradient(120% 110% at 78% 40%,#000 25%,rgba(0,0,0,.55) 65%,rgba(0,0,0,.22) 100%);
+  mask-image:radial-gradient(120% 110% at 78% 40%,#000 25%,rgba(0,0,0,.55) 65%,rgba(0,0,0,.22) 100%)}
 .ghost{position:absolute;left:44px;bottom:-72px;width:1112px;opacity:.07}
 .top{position:absolute;left:56px;right:56px;top:38px;display:flex;justify-content:space-between;align-items:center}
 .logo{height:30px;display:block}
@@ -69,6 +77,7 @@ function shell(card: OgCard, body: string, extra = '') {
   return `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>:root{--a:${a};--b:${b}}${CSS}${extra}</style></head><body>
 <div class="glow" style="width:620px;height:620px;right:-120px;top:-170px;background:${a};opacity:.34"></div>
 <div class="glow" style="width:520px;height:520px;left:-200px;bottom:-260px;background:${b};opacity:.22"></div>
+<div class="paper"></div>
 <img class="ghost" src="${url('static/logo-white.png')}" alt="">
 <div class="top"><img class="logo" src="${url('static/logo-white.png')}" alt=""><span class="kick">${esc(card.kicker)}</span></div>
 <div class="ruler t"></div>
