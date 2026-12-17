@@ -178,6 +178,8 @@ export const footerColumns: FooterColumn[] = [
       { href: '/marketing-hotel-friuli', label: 'Marketing per hotel' },
       { href: '/gestionali-su-misura', label: 'Gestionali su misura' },
       { href: '/video-production-pordenone', label: 'Video production' },
+      { href: '/social-media-pordenone', label: 'Social media' },
+      { href: '/sviluppo-app-pordenone', label: 'Sviluppo app' },
       { href: '/incentivi-hospitality-fvg-2026', label: 'Incentivi per hotel in FVG' },
     ],
   },

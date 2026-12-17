@@ -71,6 +71,18 @@ const STATIC_PAGES: SitePage[] = [
     sources: ['src/routes/video-production-pordenone/+page.svelte', 'src/lib/data/faqs/video.ts', SERVICE_DATA]
   },
   {
+    path: '/sviluppo-app-pordenone',
+    priority: '0.9',
+    changefreq: 'monthly',
+    sources: ['src/routes/sviluppo-app-pordenone/+page.svelte', 'src/lib/data/faqs/app.ts', SERVICE_DATA]
+  },
+  {
+    path: '/social-media-pordenone',
+    priority: '0.9',
+    changefreq: 'monthly',
+    sources: ['src/routes/social-media-pordenone/+page.svelte', 'src/lib/data/faqs/social.ts', SERVICE_DATA]
+  },
+  {
     path: '/incentivi-hospitality-fvg-2026',
     priority: '0.8',
     changefreq: 'monthly',

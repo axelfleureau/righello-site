@@ -1,6 +1,8 @@
 import { hotelFaqs } from './faqs/hotel';
 import { gestionaliFaqs } from './faqs/gestionali';
 import { videoFaqs } from './faqs/video';
+import { appFaqs } from './faqs/app';
+import { socialFaqs } from './faqs/social';
 import type { Faq } from './faqs/types';
 
 /** Le pagine di approfondimento fuori dai quattro servizi: una riga qui basta ai dati strutturati, alle briciole e a llms. */
@@ -34,5 +36,19 @@ export const extraLandings: ExtraLanding[] = [
     summary: 'Video per social e sito, racconti di strutture e località, interviste e dirette sportive, con riprese in Friuli-Venezia Giulia e Veneto.',
     areas: ['Pordenone', 'Mestre', 'Friuli-Venezia Giulia', 'Veneto'],
     faqs: videoFaqs
+  },
+  {
+    path: '/sviluppo-app-pordenone',
+    name: 'Sviluppo app',
+    summary: 'App native per iPhone e iPad con versione web, dall’idea alla pubblicazione sullo store, con sedi a Pordenone e Mestre.',
+    areas: ['Pordenone', 'Mestre', 'Friuli-Venezia Giulia', 'Veneto'],
+    faqs: appFaqs
+  },
+  {
+    path: '/social-media-pordenone',
+    name: 'Social media',
+    summary: 'Piano editoriale, foto, video e campagne per i social di aziende e strutture in Friuli-Venezia Giulia e Veneto, con report mensile.',
+    areas: ['Pordenone', 'Mestre', 'Friuli-Venezia Giulia', 'Veneto'],
+    faqs: socialFaqs
   }
 ];

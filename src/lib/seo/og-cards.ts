@@ -67,6 +67,18 @@ const FIXED: Record<string, Fixed> = {
     note: 'Riprese, montaggio e dirette in Friuli-Venezia Giulia e Veneto',
     accent: agencyAccent
   },
+  '/sviluppo-app-pordenone': {
+    kicker: 'App',
+    title: 'Sviluppo app iPhone e iPad',
+    note: 'Dall’idea alla pubblicazione sullo store, con sedi a Pordenone e Mestre',
+    accent: agencyAccent
+  },
+  '/social-media-pordenone': {
+    kicker: 'Social media',
+    title: 'Social media con un perché',
+    note: 'Piano editoriale, foto, video e campagne con report mensile',
+    accent: agencyAccent
+  },
   '/agenzia-marketing-mestre': {
     kicker: 'Agenzia',
     title: 'Agenzia marketing a Mestre',
