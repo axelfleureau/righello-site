@@ -23,9 +23,7 @@
   let mobileMenuOpen = false;
   let mobileServicesOpen = false;
   let servicesOpen = false;
-  let lastScrollY = 0;
   let isAtTop = true;
-  let isCompact = false;
 
   $: pathname = $page.url.pathname;
 
@@ -161,39 +159,72 @@
   });
 
   onMount(() => {
-    let rafId: number | null = null;
-    // Il valore di scroll si legge nel gestore dell'evento `scroll` (a inizio fotogramma, con
-    // lo stile ancora pulito) e non dentro il rAF: li' arriva dopo i ticker che hanno gia'
-    // sporcato stile e layout, e `scrollY` costringe a ricalcolarli subito (un secondo layout
-    // per fotogramma durante tutto lo scorrimento).
-    let latestScrollY = window.scrollY;
+    // La barra non ha stati a scatto: tre grandezze continue (0..1) scritte come variabili CSS
+    // sull'intestazione e inseguite con uno smorzamento esponenziale (indipendente dal ritmo
+    // dei fotogrammi), cosi' un colpo di rotella o l'inerzia del dito non producono mai salti.
+    //   --p  quanto la barra e' «scesa» dal bordo: da testata piatta a pillola di vetro (0-140 px);
+    //   --c  quanto e' compatta: sale scorrendo in basso, torna scorrendo in alto;
+    //   --h  quanto e' nascosta: sparisce scorrendo in basso nel mezzo della pagina, torna
+    //        appena si risale, si apre un menu o la tastiera porta il fuoco sulla barra.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+    let p = 0, c = 0, h = 0;
+    let tp = 0, tc = 0, th = 0;
+    let lastY = window.scrollY;
+    let lastT = 0;
+    let raf: number | null = null;
+    let focusHold = false;
 
-    const updateHeaderState = () => {
-      rafId = null;
-      const currentScrollY = latestScrollY;
-      const scrollDelta = currentScrollY - lastScrollY;
-      const nextIsAtTop = currentScrollY <= 30;
-      let nextIsCompact = isCompact;
+    const paint = () => {
+      headerEl.style.setProperty('--p', p.toFixed(4));
+      headerEl.style.setProperty('--c', c.toFixed(4));
+      headerEl.style.setProperty('--h', h.toFixed(4));
+      const scrolled = p > 0.02;
+      if (isAtTop === scrolled) isAtTop = !scrolled;
+    };
 
-      if (nextIsAtTop) {
-        nextIsCompact = false;
-      } else if (scrollDelta > 5 && currentScrollY > 80) {
-        nextIsCompact = true;
-        if (servicesOpen) servicesOpen = false;
-      } else if (scrollDelta < -5) {
-        nextIsCompact = false;
+    const frame = (now: number) => {
+      raf = null;
+      const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+      lastT = now;
+      const k = (rate: number) => (reduce ? 1 : 1 - Math.exp(-dt * rate));
+      p += (tp - p) * k(14);
+      c += (tc - c) * k(9);
+      h += (th - h) * k(8);
+      paint();
+      const moving = Math.abs(tp - p) > 0.0008 || Math.abs(tc - c) > 0.0008 || Math.abs(th - h) > 0.0008;
+      if (moving) raf = requestAnimationFrame(frame);
+      else {
+        p = tp; c = tc; h = th;
+        paint();
+        lastT = 0;
       }
+    };
+    const wake = () => { if (raf === null) raf = requestAnimationFrame(frame); };
 
-      if (isAtTop !== nextIsAtTop) isAtTop = nextIsAtTop;
-      if (isCompact !== nextIsCompact) isCompact = nextIsCompact;
-      lastScrollY = currentScrollY;
+    const read = () => {
+      // `scrollY` si legge nel gestore dell'evento (stile ancora pulito), non dentro il rAF
+      const y = window.scrollY;
+      const dy = y - lastY;
+      lastY = y;
+      tp = clamp01(y / 140);
+      if (y <= 30) tc = 0;
+      else if (dy > 4 && y > 80) tc = 1;
+      else if (dy < -4) tc = 0;
+      const keep = mobileMenuOpen || servicesOpen || focusHold;
+      if (keep || y < 240 || reduce) th = 0;
+      else if (dy > 6) th = 1;
+      else if (dy < -3) th = 0;
+      if (dy > 5 && y > 80 && servicesOpen) servicesOpen = false;
+      wake();
     };
 
-    const handleScroll = () => {
-      latestScrollY = window.scrollY;
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateHeaderState);
+    const onFocusIn = () => { focusHold = true; th = 0; wake(); };
+    const onFocusOut = (e: FocusEvent) => {
+      if (!headerEl.contains(e.relatedTarget as Node | null)) focusHold = false;
     };
+    headerEl.addEventListener('focusin', onFocusIn);
+    headerEl.addEventListener('focusout', onFocusOut);
 
     // Se la finestra diventa abbastanza larga da mostrare la barra completa, il menu del
     // telefono non ha piu' senso: si chiude e sblocca la pagina.
@@ -201,12 +232,17 @@
     const onWide = () => { if (wide.matches) closeMenu(); };
     wide.addEventListener('change', onWide);
 
-    updateHeaderState();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    p = tp = clamp01(window.scrollY / 140);
+    read();
+    p = tp;
+    paint();
+    window.addEventListener('scroll', read, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', read);
+      headerEl.removeEventListener('focusin', onFocusIn);
+      headerEl.removeEventListener('focusout', onFocusOut);
       wide.removeEventListener('change', onWide);
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (raf !== null) cancelAnimationFrame(raf);
       setScrollLock(false);
     };
   });
@@ -216,14 +252,11 @@
 
 <header
   bind:this={headerEl}
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-  class:header-at-top={isAtTop}
+  class="site-header fixed top-0 left-0 right-0 z-50"
 >
-  <div class="header-container mx-auto px-4 md:px-6" class:pt-4={!isAtTop} class:pt-0={isAtTop}>
+  <div class="header-container mx-auto px-4 md:px-6">
     <div
       class="floating-nav"
-      class:nav-at-top={isAtTop}
-      class:nav-compact={isCompact && !isAtTop}
       class:nav-scrolled={!isAtTop}
       class:nav-menu-open={mobileMenuOpen}
     >
@@ -359,13 +392,35 @@
 </header>
 
 <style>
-  .header-container {
-    max-width: var(--container-max, 1280px);
-    transition: padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Le grandezze --p (discesa), --c (compattezza), --h (nascosta) arrivano da JS, continue 0..1. */
+  .site-header {
+    --p: 0;
+    --c: 0;
+    --h: 0;
+    --logo: 1.75rem;
+    --nav-rgb: 15, 15, 20;
+    --edge-rgb: 255, 255, 255;
+    --nav-alpha: 0.7;
+    --edge-alpha: 0.1;
+    --shadow-alpha: 0.3;
+    --pill: 24px;
+    transform: translate3d(0, calc(var(--h) * -130%), 0);
+    will-change: transform;
+  }
+  @media (min-width: 768px) { .site-header { --logo: 2rem; } }
+  @media (min-width: 1024px) { .site-header { --pill: 30px; } }
+
+  :global([data-theme='light']) .site-header {
+    --nav-rgb: 255, 255, 255;
+    --edge-rgb: 0, 0, 0;
+    --nav-alpha: 0.78;
+    --edge-alpha: 0.1;
+    --shadow-alpha: 0.1;
   }
 
-  .header-at-top .header-container {
-    padding-top: 0;
+  .header-container {
+    max-width: var(--container-max, 1280px);
+    padding-top: calc(var(--p) * 1rem);
   }
 
   .logo-link {
@@ -377,105 +432,25 @@
   }
 
   .floating-nav {
-    --nav-radius: 1.5rem;
+    --nav-radius: calc(var(--p) * var(--pill));
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.75rem 1.25rem;
+    padding: calc(1rem - var(--p) * 0.25rem - var(--c) * 0.25rem) calc(1.25rem - var(--c) * 0.25rem);
     border-radius: var(--nav-radius);
     position: relative;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    background: rgba(20, 20, 25, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition:
-      max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.3s ease,
-      border-color 0.3s ease,
-      transform 0.3s ease;
+    backdrop-filter: blur(calc(var(--p) * 20px)) saturate(calc(100% + var(--p) * 80%));
+    -webkit-backdrop-filter: blur(calc(var(--p) * 20px)) saturate(calc(100% + var(--p) * 80%));
+    background: rgba(var(--nav-rgb), calc(var(--p) * var(--nav-alpha)));
+    border: 1px solid rgba(var(--edge-rgb), calc(var(--p) * var(--edge-alpha)));
     box-shadow:
-      0 4px 30px rgba(0, 0, 0, 0.15),
-      0 1px 1px rgba(255, 255, 255, 0.05) inset;
+      0 calc(var(--p) * 8px) calc(var(--p) * 32px) rgba(0, 0, 0, calc(var(--p) * var(--shadow-alpha))),
+      0 1px 1px rgba(var(--edge-rgb), calc(var(--p) * 0.05)) inset;
   }
 
-  @media (min-width: 1024px) {
-    .floating-nav {
-      --nav-radius: 9999px;
-      border-radius: var(--nav-radius);
-    }
-  }
-
-  /* At top of page: transparent, classic navbar */
-  .nav-at-top {
-    --nav-radius: 0;
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: none;
-    border-radius: 0;
-    border-color: transparent;
-    padding: 1rem 1.25rem;
-  }
-
-  /* Compact mode when scrolling down */
-  .nav-compact {
-    padding: 0.5rem 1rem;
-  }
-
-  .nav-compact .nav-link {
-    padding: 0.375rem 0.75rem;
-    font-size: 0.8125rem;
-  }
-
-  .nav-compact .cta-button {
-    padding: 0.375rem 1rem;
-    font-size: 0.8125rem;
-  }
-
-  /* Logo transition for smooth breathing effect */
   .floating-nav img {
-    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .nav-compact img {
-    height: 1.5rem;
-  }
-
-  @media (min-width: 768px) {
-    .nav-compact img {
-      height: 1.625rem;
-    }
-  }
-
-  .nav-scrolled {
-    background: rgba(15, 15, 20, 0.7);
-    border-color: rgba(255, 255, 255, 0.08);
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.3),
-      0 1px 1px rgba(255, 255, 255, 0.05) inset;
-  }
-
-  :global([data-theme="light"]) .floating-nav {
-    background: rgba(255, 255, 255, 0.6);
-    border-color: rgba(0, 0, 0, 0.08);
-    box-shadow:
-      0 4px 30px rgba(0, 0, 0, 0.08),
-      0 1px 1px rgba(255, 255, 255, 0.9) inset;
-  }
-
-  :global([data-theme="light"]) .nav-at-top {
-    background: transparent;
-    box-shadow: none;
-    border-color: transparent;
-  }
-
-  :global([data-theme="light"]) .nav-scrolled {
-    background: rgba(255, 255, 255, 0.75);
-    border-color: rgba(0, 0, 0, 0.1);
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.1),
-      0 1px 1px rgba(255, 255, 255, 1) inset;
+    height: calc(var(--logo) - var(--c) * 0.25rem);
   }
 
   /* Menu del telefono aperto: la barra diventa il bordo alto dello stesso pannello pieno */
@@ -491,16 +466,12 @@
     display: flex;
     align-items: center;
     min-height: 2.5rem;
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
+    padding: calc(0.5rem - var(--c) * 0.125rem) calc(1rem - var(--c) * 0.25rem);
+    font-size: calc(0.875rem - var(--c) * 0.0625rem);
     font-weight: 500;
     color: var(--text-primary);
     border-radius: 9999px;
-    transition:
-      padding 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-      font-size 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-      color 0.2s ease,
-      background 0.2s ease;
+    transition: color 0.2s ease, background 0.2s ease;
   }
 
   /* La pagina corrente si riconosce dal segno sotto la voce, non solo dal colore */
@@ -557,18 +528,14 @@
   }
 
   .cta-button {
-    padding: 0.5rem 1.25rem;
-    font-size: 0.875rem;
+    padding: calc(0.5rem - var(--c) * 0.125rem) calc(1.25rem - var(--c) * 0.25rem);
+    font-size: calc(0.875rem - var(--c) * 0.0625rem);
     font-weight: 600;
     color: white;
     /* il bianco su rosa deve restare leggibile anche a 14 px: partenza piu' scura del marchio pieno */
     background: linear-gradient(135deg, var(--brand-pink-deep) 0%, #a8325f 100%);
     border-radius: 9999px;
-    transition:
-      padding 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-      font-size 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     box-shadow: 0 4px 15px rgba(214, 72, 126, 0.3);
     min-height: 2.5rem;
   }
@@ -840,20 +807,12 @@
     height: 2.75rem;
     background: linear-gradient(135deg, var(--brand-pink-deep) 0%, #a8325f 100%);
     border: 0;
-    border-radius: calc(var(--nav-radius, 1.5rem) * 0.5);
+    border-radius: max(0.5rem, calc(var(--nav-radius) * 0.5));
     padding: 0.5rem;
     cursor: pointer;
     color: white;
-    transition: border-radius 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     box-shadow: 0 4px 15px rgba(214, 72, 126, 0.3);
-  }
-
-  .nav-at-top .burger {
-    border-radius: 0.5rem;
-  }
-
-  .nav-compact .burger {
-    border-radius: 0.625rem;
   }
 
   @media (min-width: 1024px) {

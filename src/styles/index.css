@@ -873,8 +873,8 @@
   header.fixed .floating-nav img,
   header.fixed .nav-link,
   header.fixed .cta-button { transition: none !important; }
-  .floating-nav.nav-scrolled { background: rgba(15, 15, 20, 0.94) !important; }
-  [data-theme='light'] .floating-nav.nav-scrolled { background: rgba(255, 255, 255, 0.95) !important; }
+  /* sfondo quasi pieno ma sempre continuo con la discesa della barra (--p), mai a scatto */
+  .floating-nav:not(.nav-menu-open) { background: rgba(var(--nav-rgb), calc(var(--p) * 0.94)) !important; }
 
   .glass-card { background: rgba(255, 255, 255, 0.055) !important; }
   [data-theme='light'] .glass-card { background: rgba(255, 255, 255, 0.92) !important; }
