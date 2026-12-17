@@ -2,6 +2,7 @@
   import SeoHead from '$lib/components/SeoHead.svelte';
   import ServicePage from '$lib/components/servizi/ServicePage.svelte';
   import { agencyModel } from '$lib/components/servizi/models';
+  import { hotelFaqs } from '$lib/data/faqs/hotel';
 
   /**
    * Marketing per hotel e strutture ricettive in Friuli-Venezia Giulia e Veneto. Stessa struttura delle pagine
@@ -53,28 +54,7 @@
         { href: '/agenzia-marketing-mestre', label: 'Agenzia a Mestre' },
       ],
     },
-    faq: [
-      {
-        q: 'Che cosa cambia nel marketing di un hotel rispetto a quello di un’altra azienda?',
-        a: 'L’hotel vende un’esperienza che l’ospite non può provare prima: per questo contano immagini e video veri, le recensioni e la facilità di chiedere disponibilità. Il lavoro parte da lì, poi si misura da dove arrivano le richieste.',
-      },
-      {
-        q: 'Potete aiutarci ad avere più prenotazioni dirette?',
-        a: 'Costruiamo il percorso che porta l’ospite dal tuo profilo e dal tuo sito alla richiesta diretta. Non promettiamo un numero di prenotazioni: lo stabiliamo insieme dopo aver guardato i dati di partenza e li misuriamo mese per mese.',
-      },
-      {
-        q: 'Fate anche foto e video della struttura?',
-        a: 'Sì. Produciamo foto, video e contenuti per i social con la nostra squadra, così racconto, sito e campagne parlano la stessa lingua.',
-      },
-      {
-        q: 'Lavorate solo in Friuli-Venezia Giulia?',
-        a: 'Lavoriamo in Friuli-Venezia Giulia e in Veneto, con sedi a Pordenone e a Mestre. Per strutture in altre regioni si valuta caso per caso.',
-      },
-      {
-        q: 'Gli incentivi regionali possono coprire questi interventi?',
-        a: 'Dipende dal bando in corso e dall’intervento. Nella nostra guida spieghiamo come orientarsi e rimandiamo alle fonti ufficiali per scadenze e importi: controlla sempre lì prima di decidere.',
-      },
-    ],
+    faq: hotelFaqs.map((f) => ({ q: f.question, a: f.answer })),
     closing: {
       kicker: 'Audit gratuito',
       title: 'Vuoi capire da dove arrivano oggi i tuoi ospiti?',
