@@ -190,7 +190,7 @@
   .sh__outs { margin-top: clamp(2.4rem, 5vw, 4rem); }
   .sh__ptitle { margin: 0 0 0.9rem; font: 600 0.72rem/1.2 var(--lp-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--lp-ink-3); }
   .sh__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 1px solid var(--lp-line); }
-  .sh__list li { display: grid; gap: 0.45rem; padding: 1.2rem 0; border-bottom: 1px solid var(--lp-line); }
+  .sh__list li { display: grid; align-content: start; gap: 0.45rem; padding: 1.2rem 0; border-bottom: 1px solid var(--lp-line); }
   @media (min-width: 800px) {
     .sh__list { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); border-bottom: 0; }
     .sh__list li { border-bottom: 0; padding-top: 1.4rem; }
