@@ -105,7 +105,7 @@ export const serviceDetails: ServiceDetail[] = [
     outcomes: [
       { title: 'Una linea chiara', text: 'Cosa dire, a chi e con quale obiettivo, in un piano mensile con calendario e rubriche.' },
       { title: 'Contenuti fatti in casa', text: 'Foto, video e testi prodotti dallo stesso team: niente passaggi fra fornitori diversi.' },
-      { title: 'Numeri che si leggono', text: 'Un report ogni mese: cosa ha funzionato, cosa cambiamo.' },
+      { title: 'Sai cosa ha funzionato', text: 'Un report ogni mese, scritto per essere letto: cosa ha funzionato e cosa cambiamo.' },
     ],
     services: [
       {

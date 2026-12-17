@@ -158,7 +158,7 @@ export const departments: Department[] = [
     services: [
       {
         title: 'Gestione Social Media',
-        description: 'Strategia, pianificazione editoriale e community management per i tuoi canali social con analisi delle performance.',
+        description: 'Strategia, piano editoriale e community management per i tuoi canali social, con un report che dice cosa ha funzionato.',
         icon: 'sparkles',
       },
       {
@@ -217,7 +217,7 @@ export const departments: Department[] = [
       },
       {
         title: 'CRO - Conversion Rate',
-        description: 'Ottimizzazione delle landing page e dei funnel per massimizzare il tasso di conversione con A/B testing.',
+        description: 'Landing page e percorsi di richiesta provati con test A/B: si tiene la versione che porta più persone a scrivere.',
         icon: 'trending',
       },
       {
