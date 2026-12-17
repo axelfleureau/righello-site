@@ -61,6 +61,12 @@ const FIXED: Record<string, Fixed> = {
     note: 'Web app e app per iPhone costruite sul modo di lavorare della tua azienda',
     accent: agencyAccent
   },
+  '/video-production-pordenone': {
+    kicker: 'Video',
+    title: 'Video production',
+    note: 'Riprese, montaggio e dirette in Friuli-Venezia Giulia e Veneto',
+    accent: agencyAccent
+  },
   '/agenzia-marketing-mestre': {
     kicker: 'Agenzia',
     title: 'Agenzia marketing a Mestre',

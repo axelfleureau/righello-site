@@ -20,7 +20,7 @@ const only = process.argv.find((a) => a.startsWith('--solo='))?.slice(7);
 const onlyFmt = process.argv.find((a) => a.startsWith('--formato='))?.slice(10);
 
 const PAGES = [
-  '/', '/servizi', '/servizi/marketing', '/servizi/agenti-ai', '/agenzia-marketing-pordenone', '/marketing-hotel-friuli', '/gestionali-su-misura', '/software-house-mestre',
+  '/', '/servizi', '/servizi/marketing', '/servizi/agenti-ai', '/agenzia-marketing-pordenone', '/marketing-hotel-friuli', '/gestionali-su-misura', '/video-production-pordenone', '/software-house-mestre',
   '/chi-siamo', '/contatti', '/progetti', '/progetti/tetha', '/buffr', '/incentivi-hospitality-fvg-2026', '/bando-intelligenza-artificiale-fvg-2026',
 ];
 const FORMATS = [

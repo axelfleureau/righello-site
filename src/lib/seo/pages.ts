@@ -65,6 +65,12 @@ const STATIC_PAGES: SitePage[] = [
     sources: ['src/routes/gestionali-su-misura/+page.svelte', 'src/lib/data/faqs/gestionali.ts', SERVICE_DATA]
   },
   {
+    path: '/video-production-pordenone',
+    priority: '0.9',
+    changefreq: 'monthly',
+    sources: ['src/routes/video-production-pordenone/+page.svelte', 'src/lib/data/faqs/video.ts', SERVICE_DATA]
+  },
+  {
     path: '/incentivi-hospitality-fvg-2026',
     priority: '0.8',
     changefreq: 'monthly',
