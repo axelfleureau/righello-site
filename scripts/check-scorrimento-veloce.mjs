@@ -9,6 +9,7 @@
  *  2. aspetta che il sito sia pronto, poi si ferma in 24 punti della pagina;
  *  3. in ogni punto cerca testi che si sovrappongono (rettangoli di righe diverse che si coprono per oltre
  *     il 35 % del piu' piccolo) e errori in console.
+ * `PROVA_DIFETTO=1` inserisce di proposito due righe sovrapposte: il controllo deve fallire.
  * Esce con 1 se trova sovrapposizioni o errori. Emulato: non prova l'inerzia vera del dito.
  */
 import { createRequire } from 'node:module';
@@ -53,6 +54,17 @@ try {
     await page.waitForTimeout(4000);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     await page.addStyleTag({ content: '#iubenda-cs-banner{display:none!important}' });
+    if (process.env.PROVA_DIFETTO) {
+      // dimostra che il controllo sa fallire: due righe di testo una sopra l'altra in cima alla pagina
+      await page.evaluate(() => {
+        for (const [t, top, left] of [['Riga di prova uno', 300, 20], ['Riga di prova due', 312, 110]]) {
+          const p = document.createElement('p');
+          p.textContent = t;
+          p.style.cssText = `position:absolute;left:${left}px;top:${top}px;z-index:99999;margin:0;font-size:24px;color:#fff`;
+          document.body.appendChild(p);
+        }
+      });
+    }
     const H = await page.evaluate(() => document.documentElement.scrollHeight);
     const stops = 24;
     for (let s = 0; s < stops; s++) {
@@ -71,8 +83,17 @@ try {
           if (t.length < 2) continue;
           const el = n.parentElement;
           if (!el || el.closest('script,style,svg,[aria-hidden="true"],.sr-only,#iubenda-cs-banner,.mf__marquee,.partners-strip,header,.rl-scroll-rail')) continue;
-          const cs = getComputedStyle(el);
-          if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.05) continue;
+          // il contenuto di un <details> chiuso non si vede (il suo riquadro resta nel DOM)
+          if (el.closest('details:not([open])') && !el.closest('summary')) continue;
+          // opacita' vera (prodotto degli antenati) ed esclusione degli elementi fissi (barra in basso, cookie): coprono per scelta
+          let op = 1, fixed = false, hiddenEl = false;
+          for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
+            const c = getComputedStyle(a);
+            op *= parseFloat(c.opacity);
+            if (c.position === 'fixed') fixed = true;
+            if (c.visibility === 'hidden' || c.display === 'none') hiddenEl = true;
+          }
+          if (fixed || hiddenEl || op < 0.05) continue;
           const range = document.createRange();
           range.selectNodeContents(n);
           for (const r of range.getClientRects()) {
@@ -88,6 +109,11 @@ try {
               }
             }
             if (clipped) continue;
+            // coperto da un'altra cosa (carte impilate, pannelli): non si vede, quindi non e' una sovrapposizione
+            const cx = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2));
+            const cy = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
+            const top = document.elementFromPoint(cx, cy);
+            if (!top || !(top === el || el.contains(top) || top.contains(el))) continue;
             rects.push({ r, el, t: t.slice(0, 28) });
           }
         }
