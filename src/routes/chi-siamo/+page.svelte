@@ -48,9 +48,9 @@
   <div class="section-container cs-hero__grid">
     <div class="cs-hero__copy">
       <p class="section-subtitle">Chi siamo</p>
-      <h1 class="cs-title">Costruiamo prodotti nostri e software su misura per i clienti.</h1>
+      <h1 class="cs-title">Costruiamo software nostro. Poi lo mettiamo al servizio del tuo.</h1>
       <p class="cs-lead">
-        Righello è uno studio digitale: app, gestionali, siti web, contenuti e campagne. Lavoriamo dal 2023, con sede legale a {CONTACT.legalSeat} e base operativa a {CONTACT.office.split(' - ')[0]}.
+        Righello è uno studio digitale: app, gestionali, siti web, contenuti e campagne. Dal 2023 teniamo in piedi prodotti nostri ogni giorno, ed è per questo che sappiamo cosa regge quando costruiamo il tuo. Sede legale a {CONTACT.legalSeat}, base operativa a {CONTACT.office.split(' - ')[0]}.
       </p>
       <div class="cs-cta">
         <ProButton href={contactHref()} variant="primary" size="lg" arrow="right">Parliamo di un progetto</ProButton>
