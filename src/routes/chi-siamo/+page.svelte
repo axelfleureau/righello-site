@@ -94,7 +94,7 @@
 <section id="lavoro" class="cs-section">
   <div class="section-container">
     <ScrollReveal>
-      <h2 class="cs-h2">Quello che abbiamo costruito</h2>
+      <h2 class="cs-h2">Alcune delle cose che abbiamo costruito</h2>
       <p class="cs-sub">Ogni scheda dice lo stato vero del progetto: online, in prova o in uso interno.</p>
     </ScrollReveal>
 
@@ -117,7 +117,7 @@
       </div>
     {/each}
 
-    <p class="cs-more"><a href="/progetti">Apri l’elenco completo dei {caseStudies.length} progetti</a></p>
+    <p class="cs-more"><a href="/progetti">Vedi i {caseStudies.length} progetti in evidenza</a></p>
   </div>
 </section>
 

@@ -142,7 +142,7 @@ export const softwareHousePages: SoftwareHousePage[] = [
       kicker: 'Prodotti nostri',
       title: 'Costruiamo software e lo teniamo in piedi ogni giorno',
       text: 'BUFFR è su App Store. Óptima, il gestionale per agenzie e studi, e Tetha, per le imprese edili, sono online; le loro app per iPhone sono in prova. Aggiornamenti, store, pagamenti e assistenza li facciamo noi: è quello che portiamo nei lavori per i clienti.',
-      link: { href: '/progetti', label: 'Tutti i prodotti e i lavori' },
+      link: { href: '/progetti', label: 'I prodotti e i lavori in evidenza' },
     },
     method: {
       kicker: 'Come lavoriamo',

@@ -41,7 +41,7 @@ clienti inventati. Se serve un numero, viene dai dati (`case-studies.ts`) o da u
 | Manifesto 1 | «Costruiamo prodotti nostri: app, gestionali e la regia…» (elenco) | «Spendi in contenuti e annunci. A fine mese ti chiedi cosa ha portato davvero richieste.» |
 | Manifesto 2 | «Facciamo marketing che si misura…» | «Noi costruiamo anche software e app nostri: sappiamo cosa succede dietro un clic.» |
 | Manifesto 3 | «E dove i dati non arrivano, te lo diciamo con onestà.» | «Per questo misuriamo dal clic alla richiesta. E dove i dati non arrivano, te lo diciamo.» |
-| Lavori | «22 lavori, ognuno con il suo stato vero.» | «22 lavori veri. Aprine uno.» |
+| Lavori | «22 lavori, ognuno con il suo stato vero.» | «Alcuni dei nostri lavori. Aprine uno.» |
 | Servizi | «Quattro servizi. Un solo team.» | «Da dove vuoi partire?» + una promessa in voce del lettore per carta (`homePitch`) |
 | Perché noi | «Perché scegliere Righello?» + etichette | «Cosa cambia per te.» + «Sai cosa ha funzionato / Decidi sui dati, non a sensazione / Chi te lo consiglia, lo usa / Parli con chi fa il lavoro» |
 | Confronto | «Senza metodo → con metodo» | «Dove sei oggi. Dove puoi essere.» |

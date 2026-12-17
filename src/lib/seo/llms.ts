@@ -112,7 +112,7 @@ ${lavori.map((s) => link(s.name, caseStudyHref(s), `${kindLabels[s.kind]}. ${s.s
 
 ${link('Home', '/', 'Cosa fa Righello e come lavora')}
 ${link('Servizi', '/servizi', 'I quattro servizi, il metodo e le domande frequenti')}
-${link('Progetti', '/progetti', 'Tutti i prodotti e i lavori, con lo stato di ognuno')}
+${link('Progetti', '/progetti', 'I prodotti e i lavori in evidenza, con lo stato di ognuno')}
 ${link('Chi siamo', '/chi-siamo', 'Lo studio, le persone e il modo di lavorare')}
 ${link('Contatti', '/contatti', 'WhatsApp, email e modulo; risposta entro 72 ore lavorative')}
 

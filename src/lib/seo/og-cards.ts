@@ -82,7 +82,7 @@ const FIXED: Record<string, Fixed> = {
   '/progetti': {
     kicker: 'Progetti',
     title: 'App, gestionali, regia delle partite e siti',
-    note: 'Quello che abbiamo costruito, con lo stato vero di ognuno',
+    note: 'Alcune delle cose che abbiamo costruito, con lo stato vero di ognuno',
     accent: agencyAccent
   },
   '/chi-siamo': {

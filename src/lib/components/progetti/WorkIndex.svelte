@@ -115,8 +115,8 @@
   <div class="section-container">
     <header class="wi__head">
       <div>
-        <p class="wi__kicker">03 · Tutto il lavoro</p>
-        <h2 class="wi__title">Tutto quello che<br /><span class="gradient-text">abbiamo costruito.</span></h2>
+        <p class="wi__kicker">03 · Il lavoro</p>
+        <h2 class="wi__title">Alcune delle cose che<br /><span class="gradient-text">abbiamo costruito.</span></h2>
       </div>
       <div class="views" role="group" aria-label="Come vedere i progetti">
         <button type="button" class="views__b" class:is-active={view === 'list'} aria-pressed={view === 'list'} on:click={() => (view = 'list')}>Elenco</button>

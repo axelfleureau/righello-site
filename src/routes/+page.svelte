@@ -86,6 +86,12 @@
     { name: 'Mangio',                  logo: '/logos/mangio.png',             noFilter: true },
     { name: 'Tomasella',               logo: '/logos/tomasella.png',          noFilter: true },
     { name: 'Reginato Srl',            logo: '/logos/reginato.png',           noFilter: true },
+    // Senza logo nei file: il nome compare in testo, come per ogni cliente senza marchio
+    { name: 'Gruppo NODO' },
+    { name: 'Al Bassotto' },
+    { name: 'Civico 19' },
+    { name: 'Caffè Centrale' },
+    { name: 'Parrucchiere Bonari' },
   ];
 
   const processSteps = [

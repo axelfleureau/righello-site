@@ -97,10 +97,10 @@
   <div class="section-container lavori__head">
     <p class="rl-index">Il nostro lavoro</p>
     <h2 id="lavori-titolo" class="lavori__title">
-      <span class="lavori__num">{caseStudies.length}</span> lavori veri.<br />
+      Alcuni dei nostri lavori.<br />
       <span class="gradient-text">Aprine uno.</span>
     </h2>
-    <p class="lavori__intro">App sullo store, gestionali in uso, siti online: per ognuno vedi a che punto è davvero. Scegli una tessera e guarda come lavoriamo.</p>
+    <p class="lavori__intro">App sullo store, gestionali in uso, siti online: ne mostriamo {caseStudies.length} fra i tanti, e per ognuno vedi a che punto è davvero. Scegli una tessera e guarda come lavoriamo.</p>
   </div>
 
   <div class="wall" bind:this={wall}>
@@ -148,10 +148,6 @@
     line-height: 0.98;
     letter-spacing: -0.03em;
     color: var(--text-primary);
-  }
-  .lavori__num {
-    font-variant-numeric: tabular-nums;
-    color: var(--brand-pink-ink);
   }
   .lavori__intro {
     max-width: 46ch;
