@@ -93,6 +93,12 @@
     { name: 'Caffè Centrale',         logo: '/logos/caffe-centrale.png' },
     { name: 'Level Up',               logo: '/logos/level-up.png' },
     { name: 'Dance Life',             logo: '/logos/dance-life.png' },
+    { name: 'Fiumedica',              logo: '/logos/fiumedica.png',          noFilter: true },
+    { name: 'Fiumove',                logo: '/logos/fiumove.png' },
+    { name: 'Black&White',            logo: '/logos/black-and-white.png' },
+    { name: 'Adimo',                  logo: '/logos/adimo.png' },
+    { name: 'Marina Sunset',          logo: '/logos/marina-sunset.png',      noFilter: true },
+    { name: 'Nabilah',                logo: '/logos/nabilah.png' },
   ];
 
   const processSteps = [
