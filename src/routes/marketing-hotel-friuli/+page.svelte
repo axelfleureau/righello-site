@@ -12,8 +12,8 @@
   const m = agencyModel({
     city: 'Hotel e hospitality',
     kicker: 'Hotel, resort e strutture ricettive',
-    title: 'Marketing per hotel: meno vetrina, più prenotazioni dirette.',
-    highlight: 'più prenotazioni dirette',
+    title: 'Marketing per hotel: meno vetrina,',
+    highlight: 'più prenotazioni dirette.',
     lead: 'Un ospite sceglie in pochi secondi: guarda le foto, legge due recensioni, confronta il prezzo. Costruiamo il percorso che lo porta dal tuo profilo, dal tuo video e dal tuo sito fino alla richiesta, senza passare da chi si prende la commissione.',
     panel: {
       title: 'Perché Righello per l’hospitality',
