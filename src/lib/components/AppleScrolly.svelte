@@ -834,20 +834,23 @@
   <div class="scrolly-content" style="pointer-events: none;">
     <!-- Hero text column -->
     <div bind:this={heroContent} class="hero-text">
-      <p class="text-sm md:text-base uppercase tracking-[0.3em] text-righello-pink mb-6 font-medium">
-        {heroSlide.subtitle}
+      <p class="hero-eyebrow text-sm md:text-base uppercase tracking-[0.3em] text-righello-pink mb-6 font-medium">
+        <i class="hero-rule" aria-hidden="true"></i>{heroSlide.subtitle}
       </p>
       
+      <!-- Ogni riga sale da dietro la sua maschera (solo CSS: visibile gia' nell'HTML del server, niente
+           salto al caricamento, e nessun JS da aspettare). La riga in gradiente resta UN solo elemento:
+           il gradiente continuo non si spezzerebbe in tanti pezzi per parola. -->
       <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-6 leading-[1.1]">
-        <span class="block text-[var(--text-primary)]">{heroSlide.title}</span>
-        <span class="gradient-text">{heroSlide.titleGradient}</span>
+        <span class="hero-line block"><span class="hero-line__in text-[var(--text-primary)]" style="--i:0">{heroSlide.title}</span></span>
+        <span class="hero-line block"><span class="hero-line__in gradient-text" style="--i:1">{heroSlide.titleGradient}</span></span>
       </h1>
       
-      <p class="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] mb-5 md:mb-8 max-w-xl leading-relaxed">
+      <p class="hero-fx text-base sm:text-lg md:text-xl text-[var(--text-secondary)] mb-5 md:mb-8 max-w-xl leading-relaxed" style="--d:0.62s">
         {heroSlide.description}
       </p>
       
-      <div class="flex flex-wrap gap-3 md:gap-4 mb-6 md:mb-10 justify-center lg:justify-start">
+      <div class="hero-fx flex flex-wrap gap-3 md:gap-4 mb-6 md:mb-10 justify-center lg:justify-start" style="--d:0.78s">
         <MagneticButton href={contactHref()} variant="primary">
           Iniziamo a parlare
           <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -860,7 +863,7 @@
       </div>
       
       <!-- Desktop/tablet: credibility badges inside hero-text (left column) -->
-      <div class="flex flex-wrap gap-4 md:gap-6 justify-center lg:justify-start cred-badges-desktop">
+      <div class="hero-fx flex flex-wrap gap-4 md:gap-6 justify-center lg:justify-start cred-badges-desktop" style="--d:0.94s">
         {#each credibilityBadges as badge}
           <div class="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
             {#if badge.icon === 'meta'}
@@ -949,8 +952,9 @@
         class:slide-left={slide.position === 'left'}
         class:slide-right={slide.position === 'right'}
       >
-        <div class="slide-step-badge">
-          <span class="slide-step-icon">{slide.icon}</span>
+        <div class="slide-index" aria-hidden="true">
+          <span class="slide-index__n">{slide.step}</span>
+          <span class="slide-index__of">/ {String(slides.length).padStart(2, '0')}</span>
         </div>
         <h2 class="slide-title">
           {slide.title}
@@ -1069,6 +1073,45 @@
     gap: 1.75rem;
     /* hero text sits in the upper portion; phone is absolutely positioned below */
     justify-content: flex-start;
+  }
+
+  /* ── Entrata del testo dell'apertura (solo CSS) ─────────────────────────────────────────────
+     `backwards`, non `both`: lo stato finale e' lo stile normale, quindi a fine animazione non resta
+     nulla a sovrascrivere i valori che GSAP scrive sul contenitore. Movimento ridotto = niente. */
+  .hero-line {
+    overflow: hidden;
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+  }
+  .hero-line__in {
+    display: inline-block;
+    animation: hero-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(0.12s + var(--i, 0) * 0.14s);
+  }
+  .hero-fx {
+    animation: hero-fade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: var(--d, 0.6s);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    animation: hero-fade 0.7s ease backwards;
+  }
+  .hero-rule {
+    display: block;
+    flex: none;
+    height: 1px;
+    width: 3rem;
+    background: currentColor;
+    transform-origin: 0 50%;
+    animation: hero-rule 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s backwards;
+  }
+  @keyframes hero-rise { from { transform: translateY(110%); } }
+  @keyframes hero-fade { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes hero-rule { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-line__in, .hero-fx, .hero-eyebrow, .hero-rule { animation: none; }
   }
 
   .hero-text {
@@ -1358,8 +1401,30 @@
     }
   }
   
+  /* Indice del capitolo: numero grande in contorno + «/ 03», al posto dell'emoji (stile editoriale Righello) */
+  .slide-index {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+  .slide-index__n {
+    font-weight: 900;
+    font-size: clamp(3.6rem, 7vw, 7.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--brand-pink, #d6487e) 80%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+  .slide-index__of {
+    font: 600 0.8rem/1 var(--font-label, inherit);
+    letter-spacing: 0.2em;
+    color: var(--text-muted, rgba(255, 255, 255, 0.5));
+  }
+
   .slide-title {
-    font-size: clamp(1.75rem, 3.5vw, 4.5rem);
+    font-size: clamp(2rem, 4.2vw, 5.25rem);
     font-weight: 800;
     line-height: 1.05;
     margin-bottom: 1.25rem;
@@ -1371,7 +1436,7 @@
   }
   
   .slide-description {
-    font-size: clamp(0.95rem, 1.1vw, 1.125rem);
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
     color: var(--text-secondary);
     line-height: 1.6;
   }
