@@ -342,7 +342,7 @@ export const clients: Client[] = [
   { name: 'Dolfo Srl',            logo: '/logos/dolfo.png' },
   { name: 'Hotel Elite',          logo: '/logos/hotel-elite.png',        lightSurface: true },
   { name: 'Garden Hotel Michelangelo', logo: '/logos/hotel-michelangelo.png', lightSurface: true },
-  { name: 'Banshi' },
+  { name: 'Banshi', logo: '/logos/banshi.png' },
   { name: 'Comune di Pordenone',  logo: '/logos/comune-pordenone.png',   noFilter: true },
   { name: 'Comune di Fanna',      logo: '/logos/comune-di-fanna.png',    noFilter: true },
   { name: 'Tomasella',            logo: '/logos/tomasella.png',          noFilter: true },
