@@ -2,6 +2,7 @@
   import { contactHref } from '$lib/data/contact';
   import { clients } from '$lib/data/projects';
   import HomeFlow from '$lib/components/home/HomeFlow.svelte';
+  import HomeWindow from '$lib/components/home/HomeWindow.svelte';
   import RevealOnScroll from '$lib/components/RevealOnScroll.svelte';
   import LogoCarousel from '$lib/components/LogoCarousel.svelte';
   import MagneticButton from '$lib/components/MagneticButton.svelte';
@@ -151,6 +152,7 @@
 />
 
 <!-- Dopo l'apertura: il manifesto (tre frasi), la parete di tutti i lavori (con lo stato vero di ognuno), i servizi. -->
+<HomeWindow videoSrc={data.heroVideo?.cloudinaryUrl} poster={data.heroVideo?.thumbnailUrl} />
 <HomeManifesto />
 <HomeParete />
 <HomeServices />
