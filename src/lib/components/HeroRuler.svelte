@@ -80,15 +80,17 @@
     );
     io.observe(root);
 
-    // Effetto a scorrimento: mentre la scala attraversa lo schermo (dal 92 % al 38 % dell'altezza), il marcatore
-    // scivola da 01 a 03 e il capitolo cambia con lui. Se il dito la prende, comanda lui per 4 s; poi riprende lo scorrimento.
+    // Effetto a scorrimento: il marcatore scivola da 01 a 03 mentre il blocco e' tutto in vista, e il capitolo cambia con lui. Se il dito la prende, comanda lui per 4 s; poi riprende lo scorrimento.
     const loop = () => {
       raf = 0;
       if (!visible) return;
       if (!dragging && Date.now() - lastTouch > 4000) {
         const r = root.getBoundingClientRect();
         const vh = window.innerHeight;
-        const t = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (vh * 0.54)));
+        // parte da 01 e resta li' finche' TUTTO il blocco (scala + capitolo) non e' in vista; arriva a 03 quando la cima del
+        // blocco sta per uscire. Cosi' il capitolo cambia solo mentre si legge, mai fuori schermo.
+        const run = Math.max(120, vh * 0.95 - r.height);
+        const t = Math.min(1, Math.max(0, (vh * 0.9 - r.bottom) / run));
         follow = true;
         pos = Math.min(0.999, 0.02 + t * 0.96);
         const i = Math.min(n - 1, Math.floor(pos * n));
