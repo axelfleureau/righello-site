@@ -33,6 +33,8 @@ export interface CaseStudy {
   focus: string[];
   href?: string;
   storeUrl?: string;
+  /** Il pulsante principale resta il sito anche se l'app e' sullo store (gestionali: l'app si apre con l'account dell'azienda). */
+  webFirst?: boolean;
   logo?: string;
   icon?: string;
   image: string;
@@ -98,6 +100,20 @@ const phonesKotoba = [
   '/progetti/landing/kotoba/percorso.webp',
   '/progetti/landing/kotoba/esito.webp',
   '/progetti/landing/kotoba/tabelle.webp',
+];
+
+const phonesEco = [
+  '/progetti/landing/eco/oggi.webp',
+  '/progetti/landing/eco/recensioni.webp',
+  '/progetti/landing/eco/approva.webp',
+  '/progetti/landing/eco/negativa.webp',
+];
+
+const phonesSquadro = [
+  '/progetti/landing/squadro/pianta.webp',
+  '/progetti/landing/squadro/3d.webp',
+  '/progetti/landing/squadro/progetto.webp',
+  '/progetti/landing/squadro/differenze.webp',
 ];
 
 const phonesPerigscope = [
@@ -237,7 +253,7 @@ export const caseStudies: CaseStudy[] = [
     sector: 'Gestionale per agenzie e studi',
     category: 'digital',
     kind: 'gestionale',
-    status: { tone: 'live', label: 'Online · app iPhone in prova' },
+    status: { tone: 'store', label: 'Online · app su App Store' },
     platform: ['Web', 'iPhone'],
     audience: 'Agenzie e studi professionali',
     accent: ['#D6487E', '#7C5CFF'],
@@ -246,6 +262,8 @@ export const caseStudies: CaseStudy[] = [
       'Il gestionale con intelligenza artificiale per agenzie e studi: clienti, task, revisioni con il cliente, preventivi, ore e buoni, sul web e su iPhone.',
     focus: ['Gestionale AI', 'Web e iPhone', 'Video review', 'Preventivi'],
     href: 'https://appbeta.wearerighello.com',
+    storeUrl: 'https://apps.apple.com/it/app/optima/id6818720485',
+    webFirst: true,
     icon: '/progetti/icons/optima.webp',
     image: '/progetti/stage/optima.webp',
     stage: {
@@ -257,7 +275,7 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: 'Óptima: gestionale con AI per agenzie e studi | Righello',
       description:
-        'Óptima è il gestionale con intelligenza artificiale per agenzie e studi: clienti, task, revisioni, preventivi, ore e buoni. Sul web e su iPhone (in prova).',
+        'Óptima è il gestionale con intelligenza artificiale per agenzie e studi: clienti, task, revisioni, preventivi, ore e buoni. Web e iPhone, su App Store.',
     },
   },
   {
@@ -266,7 +284,7 @@ export const caseStudies: CaseStudy[] = [
     sector: 'SaaS per l\'edilizia',
     category: 'digital',
     kind: 'gestionale',
-    status: { tone: 'live', label: 'Online · app iPhone in prova' },
+    status: { tone: 'store', label: 'Online · app su App Store' },
     platform: ['Web', 'iPhone'],
     audience: 'Imprese edili, lattonieri e subappaltatori',
     accent: ['#1FBF8F', '#0E4D45'],
@@ -275,6 +293,8 @@ export const caseStudies: CaseStudy[] = [
       'Imprese edili, lattonieri e subappaltatori tenevano scadenze e idoneità sanitarie su fogli Excel sparsi. Tetha legge i documenti scansionati dal telefono o mandati su Telegram, avvisa trenta giorni prima di ogni scadenza e prepara in un clic il dossier che il committente chiede al cancello del cantiere.',
     focus: ['Software per l\'edilizia', 'Bot Telegram', 'Automazione documentale', 'Dashboard'],
     href: 'https://tetha.wearerighello.com',
+    storeUrl: 'https://apps.apple.com/it/app/tetha/id6816619312',
+    webFirst: true,
     icon: '/progetti/icons/tetha.webp',
     image: '/progetti/stage/tetha.webp',
     stage: {
@@ -324,7 +344,7 @@ export const caseStudies: CaseStudy[] = [
     sector: 'Il Mac sull’iPhone',
     category: 'digital',
     kind: 'app',
-    status: { tone: 'beta', label: 'App in prova' },
+    status: { tone: 'store', label: 'Pubblicata su App Store' },
     platform: ['iPhone', 'Mac'],
     audience: 'Chi lavora sul Mac e vuole usarlo anche lontano dalla scrivania',
     accent: ['#FF0090', '#6D28D9'],
@@ -333,6 +353,7 @@ export const caseStudies: CaseStudy[] = [
       'Vedi lo schermo del tuo Mac sull’iPhone, muovi il puntatore, clicchi e scrivi come se fossi alla scrivania, da casa o da fuori. Trackpad vero, tastiera da Mac, dettatura, e tutto cifrato da capo a capo.',
     focus: ['Controllo remoto', 'Trackpad e tastiera', 'iPhone Duo', 'Cifrato da capo a capo'],
     href: 'https://perigscope.wearerighello.com',
+    storeUrl: 'https://apps.apple.com/it/app/perigscope/id6826381109',
     icon: '/progetti/icons/perigscope.webp',
     image: '/progetti/landing/perigscope/prova-senza-mac.webp',
     imagePosition: 'center top',
@@ -345,7 +366,68 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: 'Perigscope: il tuo Mac sull’iPhone, con trackpad e tastiera',
       description:
-        'Perigscope porta il tuo Mac sull’iPhone: trackpad vero, tastiera da Mac, dettatura, cifratura da capo a capo. Pensata per iPhone Duo. App in prova.',
+        'Perigscope porta il tuo Mac sull’iPhone: trackpad vero, tastiera da Mac, dettatura, cifratura da capo a capo. Pensata per iPhone Duo. App su App Store.',
+    },
+  },
+  {
+    id: 'eco',
+    name: 'Eco',
+    sector: 'Risposte alle recensioni di Google',
+    category: 'digital',
+    kind: 'app',
+    status: { tone: 'store', label: 'Pubblicata su App Store' },
+    platform: ['iPhone', 'Web'],
+    audience: 'Attività con recensioni su Google e chi le segue per più clienti',
+    accent: ['#F7AE24', '#201911'],
+    headline: 'Rispondi alle recensioni di Google dall’iPhone, con la voce della tua attività.',
+    text:
+      'Eco ti avvisa quando arriva una recensione su Google e ti presenta una risposta già pronta, scritta con la voce della tua attività. La leggi, la ritocchi con un tocco se serve e la pubblichi. Le risposte delicate restano sempre a una persona.',
+    focus: ['Recensioni di Google', 'Bozze nella voce dell’attività', 'Approvazione con annulla', 'Più clienti in un posto'],
+    href: 'https://risposte.wearerighello.com',
+    storeUrl: 'https://apps.apple.com/it/app/eco-risposte-alle-recensioni/id6821380088',
+    icon: '/progetti/icons/eco.webp',
+    image: phonesEco[0],
+    imagePosition: 'center top',
+    stage: {
+      type: 'phones',
+      src: phonesEco[0],
+      alt: 'Eco: le risposte da approvare della giornata, l’elenco delle recensioni con la bozza pronta, l’approvazione una per una e una recensione negativa da rileggere',
+      screens: phonesEco,
+    },
+    seo: {
+      title: 'Eco: risposte alle recensioni di Google, per iPhone',
+      description:
+        'Eco ti avvisa quando arriva una recensione su Google e prepara la risposta con la voce della tua attività: la leggi, la ritocchi e la pubblichi. Su App Store.',
+    },
+  },
+  {
+    id: 'squadro',
+    name: 'Squadro',
+    sector: 'Rilievo di stanze con il LiDAR',
+    category: 'digital',
+    kind: 'app',
+    status: { tone: 'store', label: 'Pubblicata su App Store' },
+    platform: ['iPhone'],
+    audience: 'Chi deve rilevare e quotare un ambiente: tecnici, progettisti, chi ristruttura',
+    accent: ['#D9784F', '#172039'],
+    headline: 'Rilievo, progetto e consegna con un solo telefono.',
+    text:
+      'Squadro trasforma l’iPhone in uno strumento di rilievo: con il sensore LiDAR scansioni una stanza o un intero appartamento e ottieni la pianta quotata, la vista 3D, le differenze fra stato attuale e progetto, e il PDF o il file per il CAD.',
+    focus: ['Pianta quotata', 'Vista 3D', 'Stato attuale e progetto', 'PDF, DXF e OBJ'],
+    storeUrl: 'https://apps.apple.com/it/app/squadro/id6821417058',
+    icon: '/progetti/icons/squadro.webp',
+    image: phonesSquadro[0],
+    imagePosition: 'center top',
+    stage: {
+      type: 'phones',
+      src: phonesSquadro[0],
+      alt: 'Squadro: la pianta quotata di una stanza, la vista 3D, il progetto con le aperture e le differenze fra stato attuale e progetto',
+      screens: phonesSquadro,
+    },
+    seo: {
+      title: 'Squadro: la pianta di una stanza con il LiDAR dell’iPhone',
+      description:
+        'Squadro scansiona una stanza con il LiDAR dell’iPhone e dà la pianta quotata, il 3D, le differenze con il progetto e l’export in PDF e DXF. Su App Store.',
     },
   },
   {
@@ -354,7 +436,7 @@ export const caseStudies: CaseStudy[] = [
     sector: 'App per chi esce a mangiare',
     category: 'digital',
     kind: 'app',
-    status: { tone: 'beta', label: 'App iPhone in prova' },
+    status: { tone: 'store', label: 'Pubblicata su App Store' },
     platform: ['iPhone'],
     audience: 'Chi cerca un locale in Friuli Venezia Giulia',
     accent: ['#F0A33A', '#8A4B12'],
@@ -363,6 +445,7 @@ export const caseStudies: CaseStudy[] = [
       'L\'app per i clienti: il catalogo dei locali del Friuli Venezia Giulia, la prenotazione dove il locale usa Gusto, le tessere fedeltà che si riempiono dai consumi veri (anche in Wallet) e il menu letto sulle tue esigenze alimentari.',
     focus: ['iPhone', 'Catalogo dei locali', 'Prenotazione', 'Tessere fedeltà', 'Menu e allergie'],
     href: 'https://gustoraffinato.com',
+    storeUrl: 'https://apps.apple.com/it/app/gusto-raffinato/id6778067479',
     icon: '/progetti/icons/gusto-raffinato.webp',
     image: '/progetti/stage/gusto-raffinato.webp',
     stage: {
@@ -374,7 +457,7 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: 'Gusto Raffinato: app per prenotare nei locali del FVG',
       description:
-        'L’app per i clienti: catalogo dei locali del Friuli-Venezia Giulia, prenotazione dove il locale usa Gusto e tessere fedeltà anche in Wallet. In prova su iPhone.',
+        'L’app per i clienti: catalogo dei locali del Friuli-Venezia Giulia, prenotazione dove il locale usa Gusto, tessere fedeltà anche in Wallet. Su App Store.',
     },
   },
   {
@@ -383,7 +466,7 @@ export const caseStudies: CaseStudy[] = [
     sector: 'Gestionale per ristoranti e locali',
     category: 'digital',
     kind: 'gestionale',
-    status: { tone: 'beta', label: 'App iPad e iPhone in prova' },
+    status: { tone: 'store', label: 'Pubblicata su App Store · iPad e iPhone' },
     platform: ['iPad', 'iPhone'],
     audience: 'Ristoratori e personale di sala',
     accent: ['#F0A33A', '#8A4B12'],
@@ -392,6 +475,7 @@ export const caseStudies: CaseStudy[] = [
       'Il gestionale per chi ha un locale: la sala in 3D con tavoli e conti, l\'agenda della serata, le comande dal palmare del cameriere, il magazzino e il costo dei piatti.',
     focus: ['iPad e iPhone', 'Sala in 3D', 'Palmare per i camerieri', 'Magazzino e costo dei piatti'],
     href: 'https://gustoraffinato.com',
+    storeUrl: 'https://apps.apple.com/it/app/gusto-raffinato-sala/id6816738724',
     icon: '/progetti/icons/gusto-raffinato-sala.webp',
     image: '/progetti/stage/gusto-sala-ipad.webp',
     stage: {
@@ -404,7 +488,7 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: 'Gusto Raffinato Sala: gestionale per ristoranti su iPad',
       description:
-        'Gestionale per chi ha un locale: sala in 3D con tavoli e conti, agenda della serata, comande dal telefono del cameriere. App iPad e iPhone in prova.',
+        'Gestionale per chi ha un locale: sala in 3D con tavoli e conti, agenda della serata, comande dal telefono del cameriere. App iPad e iPhone su App Store.',
     },
   },
   {
@@ -416,7 +500,7 @@ export const caseStudies: CaseStudy[] = [
     status: { tone: 'live', label: 'Sito online' },
     platform: ['Web'],
     audience: 'Fotografi di eventi',
-    accent: ['#FF7A1A', '#E11D74'],
+    accent: ['#E8196A', '#0B0B0D'],
     headline: 'Dallo scatto alla vendita: gallery con il tuo marchio, consegna sicura.',
     text:
       'La piattaforma per fotografi di eventi: gallery ordinate in album, anteprime con filigrana, pagamento con carta sicuro e download in alta risoluzione. Sul sito e, in prova, su iPhone.',
