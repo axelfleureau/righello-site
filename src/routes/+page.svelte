@@ -18,6 +18,7 @@
   import HomeFaq from '$lib/components/home/HomeFaq.svelte';
   import SeoHead from '$lib/components/SeoHead.svelte';
   import SectionDivider from '$lib/components/SectionDivider.svelte';
+  import ChapterThread from '$lib/components/ChapterThread.svelte';
   import SocialReelShowcase from '$lib/components/SocialReelShowcase.svelte';
   import HorizontalVideoShowcase from '$lib/components/HorizontalVideoShowcase.svelte';
   import { env } from '$env/dynamic/public';
@@ -158,7 +159,7 @@
 <HomeServices />
 <HomeFlow />
 
-<SectionDivider fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
+<ChapterThread label="Il lavoro, visto da vicino" fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
 
 <div style="background: var(--bg-secondary);">
   <HorizontalVideoShowcase
