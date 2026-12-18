@@ -636,7 +636,8 @@ export const caseStudies: CaseStudy[] = [
     sector: 'EdTech per famiglie',
     category: 'digital',
     kind: 'piattaforma',
-    status: { tone: 'live', label: 'Sito online' },
+    // Verificato il 18/12/2026: neura.wearerighello.com risponde 402 (Vercel, DEPLOYMENT_DISABLED). Tornare a 'Sito online' quando risponde 200.
+    status: { tone: 'beta', label: 'Sito non raggiungibile al momento' },
     platform: ['Web'],
     audience: 'Famiglie di studenti con difficoltà di apprendimento',
     accent: ['#8B3DFF', '#E040FB'],
