@@ -229,7 +229,7 @@
                 style={s.imagePosition ? `object-position: ${s.imagePosition}` : undefined}
               />
               <span class="tile__veil" aria-hidden="true">
-                <span class="tile__veil-cta">Apri la scheda</span>
+                <span class="tile__veil-cta">Apri la scheda <span aria-hidden="true">→</span></span>
                 <span class="tile__veil-st"><i class="tone tone--{s.status.tone}"></i>{s.status.label}</span>
               </span>
             </span>
@@ -321,8 +321,9 @@
     justify-content: flex-end;
     gap: 0.35rem;
     padding: 0.75rem 0.85rem;
-    background: color-mix(in srgb, var(--text-primary) 88%, transparent);
-    color: var(--bg-primary);
+    /* scuro in entrambi i temi: un velo chiaro scoloriva le foto e il testo perdeva contrasto sulle schermate chiare */
+    background: linear-gradient(to top, rgba(5, 5, 5, 0.92), rgba(5, 5, 5, 0.62));
+    color: #fff;
     pointer-events: none;
     visibility: hidden;
     will-change: transform;
