@@ -114,6 +114,17 @@
         let velocity = 0;
         let x = 0;
         let smooth = 0;
+        let pointerX: number | null = null;
+        let lifted = false;
+        const lift: number[] = [];
+        const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const band = root.querySelector('.mf__marquee') as HTMLElement | null;
+        const onMove = (e: PointerEvent) => { pointerX = e.clientX; };
+        const onLeave = () => { pointerX = null; };
+        if (fine && band) {
+          band.addEventListener('pointermove', onMove);
+          band.addEventListener('pointerleave', onLeave);
+        }
         const tick = () => {
           const y = window.scrollY;
           velocity = Math.abs(y - lastY) / 40;
@@ -132,9 +143,30 @@
           const half = track.scrollWidth / 2;
           if (half > 0 && x <= -half) x = 0;
           gsap.set(track, { x });
+
+          // le parole vicine al cursore si sollevano e si ingrandiscono (idea della sorgente Codegrid
+          // «cursor says jump, marquee says how high», id 1518240738507231402): solo con puntatore fine, solo
+          // mentre il cursore e' sulla fascia, e ogni parola torna giu' piano (smorzamento) quando esce.
+          if (pointerX !== null || lifted) {
+            lifted = false;
+            const kids = track.children;
+            for (let i = 0; i < kids.length; i++) {
+              const el = kids[i] as HTMLElement;
+              const b = el.getBoundingClientRect();
+              const d = pointerX === null ? 9999 : Math.abs(b.left + b.width / 2 - pointerX);
+              const target = Math.max(0, 1 - d / 260);
+              const cur = lift[i] ?? 0;
+              const next = cur + (target - cur) * 0.18;
+              lift[i] = next < 0.002 ? 0 : next;
+              if (lift[i] > 0) lifted = true;
+              gsap.set(el, { y: -lift[i] * 26, scale: 1 + lift[i] * 0.08, transformOrigin: '50% 100%' });
+            }
+          }
         };
         gsap.ticker.add(tick);
         return () => {
+          band?.removeEventListener('pointermove', onMove);
+          band?.removeEventListener('pointerleave', onLeave);
           gsap.ticker.remove(tick);
           io.disconnect();
         };
@@ -236,7 +268,7 @@
 
   .mf__marquee {
     margin: 0 calc(var(--container-padding) * -1);
-    padding: 1rem 0 1.5rem;
+    padding: 2.4rem 0 1.5rem; /* spazio per il sollevamento delle parole sotto il cursore: la fascia taglia (overflow) */
     border-top: 1px solid var(--border-color);
     overflow: hidden;
   }
