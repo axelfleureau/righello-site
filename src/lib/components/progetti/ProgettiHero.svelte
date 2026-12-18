@@ -158,7 +158,7 @@
           class="dock__item"
           bind:this={items[i]}
           style="--a:{study.accent[0]}"
-          aria-label={`Apri ${study.name}`}
+          aria-label={study.name}
           on:click={() => dispatch('pick', study)}
         >
           <span class="dock__tip">{study.name}</span>
