@@ -44,7 +44,7 @@
     {@const num = `${m.prefix ?? ''}${m.text ?? fmt.format(m.value ?? 0)}${m.suffix ?? ''}`}
     <!-- la misura segue il numero finale, non quello che sta contando: la cifra non cambia grandezza mentre sale -->
     <li class="ms__cell">
-      <p class="ms__num" style="--ch:{num.length}" aria-label={num}>
+      <p class="ms__num" style="--ch:{num.length}" role="img" aria-label={num}>
         <span aria-hidden="true">{m.prefix ?? ''}{m.text ?? fmt.format(shown[i])}{m.suffix ?? ''}</span>
       </p>
       <p class="ms__label">{m.label}</p>

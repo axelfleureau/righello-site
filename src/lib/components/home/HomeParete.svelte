@@ -219,7 +219,7 @@
     {#each rows as row}
       <div class="wall__row">
         {#each row as s}
-          <a class="tile" href={caseStudyHref(s)} aria-label={`${s.name}: scheda del progetto`}>
+          <a class="tile" href={caseStudyHref(s)}>
             <span class="tile__img">
               <img
                 src={s.image}

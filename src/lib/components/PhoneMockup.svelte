@@ -612,8 +612,8 @@
   on:mousemove={handleMouseMove}
   on:mouseleave={handleMouseLeave}
   on:mouseenter={handleMouseEnter}
-  role="img"
-  aria-label="Smartphone mockup showing social media content"
+  role="group"
+  aria-label="Anteprima video di presentazione"
 >
   <div 
     class="phone-wrapper"

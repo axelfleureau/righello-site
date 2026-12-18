@@ -51,6 +51,7 @@
             type: 'words',
             mask: 'words',
             maskClass: 'mf__m',
+            aria: 'none', // niente aria-label sul <p> (non permesso: aria-prohibited-attr); il testo resta leggibile parola per parola
             autoSplit: true,
             onSplit: () => {
               lastP = -1;

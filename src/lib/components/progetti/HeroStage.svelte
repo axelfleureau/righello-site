@@ -53,11 +53,13 @@
   <i class="hs__ring hs__ring--a" aria-hidden="true"></i>
   <i class="hs__ring hs__ring--b" aria-hidden="true"></i>
 
-  <button type="button" class="hs__hit hs__laptop" aria-label={`Apri ${laptop.name}`} on:click={() => dispatch('pick', laptop)}>
+  <button type="button" class="hs__hit hs__laptop" on:click={() => dispatch('pick', laptop)}>
+    <span class="sr-only">Apri {laptop.name}</span>
     <ProductDevice study={laptop} eager showIcon={false} />
   </button>
 
-  <button type="button" class="hs__hit hs__tablet" aria-label={`Apri ${tablet.name}`} on:click={() => dispatch('pick', tablet)}>
+  <button type="button" class="hs__hit hs__tablet" on:click={() => dispatch('pick', tablet)}>
+    <span class="sr-only">Apri {tablet.name}</span>
     <ProductDevice study={tablet} eager showIcon={false} companion={false} />
   </button>
 

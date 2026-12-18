@@ -71,7 +71,7 @@
 
   /* rosa Righello: pieno, con una luce morbida che si accende al passaggio */
   .pb--primary {
-    background: #d6487e;
+    background: var(--brand-pink-deep, #c03a6e); /* bianco su #d6487e = 4,12:1; su questo rosa 5,0:1 */
     color: #fff;
     box-shadow: 0 8px 22px -10px rgba(214, 72, 126, 0.7);
   }

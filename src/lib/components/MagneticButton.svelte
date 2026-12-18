@@ -46,7 +46,7 @@
   }
   
   const variants = {
-    primary: 'bg-righello-pink text-white hover:bg-righello-pink-dark',
+    primary: 'bg-[var(--brand-pink-deep)] text-white hover:bg-righello-pink-dark',
     secondary: 'border-2 border-[var(--border-color)] text-[var(--text-primary)] hover:bg-righello-pink hover:text-white hover:border-righello-pink',
     'outline-white': 'border-2 border-[var(--border-color)] text-[var(--text-primary)] hover:bg-righello-pink hover:text-white hover:border-righello-pink'
   };

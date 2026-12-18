@@ -59,7 +59,7 @@
   on:keydown={handleKeydown}
   on:focus={handleFocus}
   on:blur={handleBlur}
-  role="button"
+  role="group"
   tabindex="0"
   aria-label="{title} - hover o premi per maggiori dettagli"
 >
