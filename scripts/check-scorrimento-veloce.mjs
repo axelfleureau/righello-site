@@ -28,6 +28,7 @@ const FORMATS = [
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: true,
+  args: process.env.CHROME_ARGS ? process.env.CHROME_ARGS.split(' ') : [],
 });
 const problems = [];
 try {
@@ -74,7 +75,7 @@ try {
       await page.waitForTimeout(30);
       await page.evaluate((yy) => window.scrollTo(0, yy), y);
       await page.waitForTimeout(500);
-      const hits = await page.evaluate(() => {
+      const hits = await page.evaluate((dbg) => {
         const rects = [];
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let n;
@@ -99,13 +100,17 @@ try {
           for (const r of range.getClientRects()) {
             if (r.width < 6 || r.height < 6) continue;
             if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
-            // clip dai genitori con overflow nascosto (le maschere delle parole)
+            // il riquadro di una riga include lo spazio sopra e sotto le lettere (specie nei titoli giganti): si restringe al
+            // 60 % centrale, dove stanno i segni veri. Il taglio dei genitori si misura su QUESTO riquadro: una parola spinta
+            // a +-100 % dalla sua maschera (overflow: clip) e' invisibile anche se il riquadro grezzo sfiora il bordo.
+            const pad = r.height * 0.2;
+            const rr = { left: r.left, right: r.right, top: r.top + pad, bottom: r.bottom - pad, width: r.width, height: r.height - pad * 2 };
             let clipped = false;
             for (let a = el; a && a !== document.body; a = a.parentElement) {
               const o = getComputedStyle(a);
               if (/(hidden|clip)/.test(o.overflow + o.overflowY)) {
                 const ar = a.getBoundingClientRect();
-                if (r.bottom <= ar.top + 1 || r.top >= ar.bottom - 1 || r.right <= ar.left + 1 || r.left >= ar.right - 1) { clipped = true; break; }
+                if (rr.bottom <= ar.top + 1 || rr.top >= ar.bottom - 1 || rr.right <= ar.left + 1 || rr.left >= ar.right - 1) { clipped = true; break; }
               }
             }
             if (clipped) continue;
@@ -114,11 +119,8 @@ try {
             const cy = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
             const top = document.elementFromPoint(cx, cy);
             if (!top || !(top === el || el.contains(top) || top.contains(el))) continue;
-            // il riquadro di una riga include lo spazio sopra e sotto le lettere (specie nei titoli giganti):
-            // si restringe al 60 % centrale, dove stanno i segni veri
-            const pad = r.height * 0.2;
-            const rr = { left: r.left, right: r.right, top: r.top + pad, bottom: r.bottom - pad, width: r.width, height: r.height - pad * 2 };
-            rects.push({ r: rr, el, t: t.slice(0, 28) });
+            const tf = getComputedStyle(el).transform;
+            rects.push({ r: rr, el, t: t.slice(0, 28), tf: tf === 'none' ? '' : tf.replace(/matrix\(([^)]*)\)/, (m0, g) => 'ty=' + g.split(',')[5]) });
           }
         }
         const out = [];
@@ -130,11 +132,11 @@ try {
             const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
             if (w <= 0 || h <= 0) continue;
             const small = Math.min(a.r.width * a.r.height, b.r.width * b.r.height);
-            if ((w * h) / small > 0.35) out.push(`"${a.t}" x "${b.t}"`);
+            if ((w * h) / small > 0.35) out.push(`"${a.t}" x "${b.t}"${dbg ? ' [' + a.tf + ' | ' + b.tf + ']' : ''}`);
           }
         }
         return [...new Set(out)].slice(0, 4);
-      });
+      }, !!process.env.STRESS_DEBUG);
       for (const h of hits) problems.push(`${f.id} y=${y}: sovrapposizione ${h}`);
     }
     for (const e of errors) problems.push(`${f.id}: errore ${e}`);
