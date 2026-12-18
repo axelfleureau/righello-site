@@ -404,8 +404,6 @@
     --edge-alpha: 0.1;
     --shadow-alpha: 0.3;
     --pill: 24px;
-    transform: translate3d(0, calc(var(--h) * -130%), 0);
-    will-change: transform;
   }
   @media (min-width: 768px) { .site-header { --logo: 2rem; } }
   @media (min-width: 1024px) { .site-header { --pill: 30px; } }
@@ -421,6 +419,11 @@
   .header-container {
     max-width: var(--container-max, 1280px);
     padding-top: calc(var(--p) * 1rem);
+    /* Il movimento sta QUI e non sull'<header>: un `transform` sull'antenato rende l'<header> il riquadro
+       di riferimento dei figli `position: fixed`, e il menu del telefono (fixed, fratello di questo blocco)
+       si ridurrebbe all'altezza della barra: la X si vedeva e il menu no. */
+    transform: translate3d(0, calc(var(--h) * -130%), 0);
+    will-change: transform;
   }
 
   .logo-link {
@@ -636,9 +639,8 @@
     flex-direction: column;
     justify-content: center;
     padding: 6.5rem 0 0;
-    background: color-mix(in srgb, var(--bg-primary) 97%, transparent);
-    -webkit-backdrop-filter: blur(36px) saturate(150%);
-    backdrop-filter: blur(36px) saturate(150%);
+    /* pieno: con il 97 % il testo dell'apertura traspariva dietro le voci e si sovrapponeva a «Home» */
+    background: var(--bg-primary);
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
