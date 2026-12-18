@@ -606,6 +606,11 @@
 }
 
 @layer utilities {
+  /* Sezioni sotto la piega non sticky: il browser salta stile/layout/paint finché sono lontane. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
   @keyframes marquee {
     0% {
       transform: translateX(0);
