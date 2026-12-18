@@ -14,6 +14,7 @@
    */
   import { onMount } from 'svelte';
   import { gsap } from '$lib/utils/gsap';
+  import IridescentField from '../IridescentField.svelte';
 
   export let href = '/contatti';
 
@@ -154,6 +155,7 @@
 
 <section id="contattaci" class="cta" bind:this={root} aria-labelledby="cta-titolo">
   <div class="cta__stage">
+    <IridescentField strength={0.6} focusX={0.5} focusY={0.46} />
     <div class="cta__col">
       <div class="cta__head">
         <h2 id="cta-titolo" class="cta__title" bind:this={title}>
@@ -198,6 +200,8 @@
       var(--bg-secondary);
   }
   .cta__col {
+    position: relative; /* sopra il campo di luce */
+    z-index: 1;
     align-self: center;
     width: 100%;
     max-width: var(--container-max);
@@ -327,6 +331,8 @@
     flex: none;
   }
   .cta__ruler {
+    position: relative;
+    z-index: 1;
     margin: 0 calc(var(--container-padding) * -1);
   }
 

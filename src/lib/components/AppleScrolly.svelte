@@ -1,6 +1,7 @@
 <script lang="ts">
   import HeroRuler from './HeroRuler.svelte';
   import HeroScrollFx from './HeroScrollFx.svelte';
+  import IridescentField from './IridescentField.svelte';
   import { contactHref } from '$lib/data/contact';
   import { onMount, onDestroy, tick } from 'svelte';
   import { browser } from '$app/environment';
@@ -792,6 +793,7 @@
 <section bind:this={container} class="apple-scrolly">
   {#if container}<HeroScrollFx target={container} />{/if}
   <div class="absolute inset-0 hero-bg"></div>
+  <IridescentField strength={0.62} focusX={0.7} focusY={0.52} />
   <RippleGrid 
     gridColor="#D6487E"
     opacity={0.25}
