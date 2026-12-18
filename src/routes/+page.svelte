@@ -5,7 +5,7 @@
   import HomeWindow from '$lib/components/home/HomeWindow.svelte';
   import RevealOnScroll from '$lib/components/RevealOnScroll.svelte';
   import LogoCarousel from '$lib/components/LogoCarousel.svelte';
-  import MagneticButton from '$lib/components/MagneticButton.svelte';
+  import HomeCta from '$lib/components/home/HomeCta.svelte';
   import AnimatedVideoTestimonials from '$lib/components/AnimatedVideoTestimonials.svelte';
   import StickyScrollReveal from '$lib/components/StickyScrollReveal.svelte';
   import AppleScrolly from '$lib/components/AppleScrolly.svelte';
@@ -241,35 +241,5 @@
 
 <SectionDivider fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
 
-<section id="contattaci" class="section-padding relative overflow-hidden" style="background: var(--bg-secondary);">
-  <div class="absolute inset-0 cta-gradient"></div>
+<HomeCta href={schedulingUrl} />
 
-  <div class="section-container relative z-10">
-    <RevealOnScroll animation="scale">
-      <div class="glass-card rounded-3xl p-8 md:p-16 text-center mx-auto">
-        <h2 class="section-title mb-6">
-          Dove vuoi essere <span class="gradient-text">tra sei mesi?</span>
-        </h2>
-        <p class="text-xl text-[var(--text-secondary)] mb-10 max-w-2xl mx-auto">
-          Raccontacelo in due righe. Ti rispondiamo entro 72 ore lavorative e partiamo da lì: la prima chiamata è gratuita.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <MagneticButton href={schedulingUrl} variant="primary" class="text-lg px-8 py-4">
-            Raccontaci il tuo obiettivo
-            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </MagneticButton>
-        </div>
-      </div>
-    </RevealOnScroll>
-  </div>
-</section>
-
-<style>
-  .cta-gradient {
-    background:
-      radial-gradient(ellipse at center, rgba(214, 72, 126, 0.15) 0%, transparent 60%),
-      radial-gradient(ellipse at 20% 80%, rgba(214, 72, 126, 0.1) 0%, transparent 50%);
-  }
-</style>
