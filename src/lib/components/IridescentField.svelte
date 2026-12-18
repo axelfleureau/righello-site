@@ -28,7 +28,11 @@ varying vec2 vUv;
 void main() { vUv = position * 0.5 + 0.5; gl_Position = vec4(position, 0.0, 1.0); }`;
 
   const frag = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform float uTime;
 uniform vec2 uRes;
 uniform vec2 uMouse;
@@ -37,7 +41,12 @@ uniform float uScroll;
 uniform float uStrength;
 varying vec2 vUv;
 
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// hash senza seno (Hoskins): `sin(...) * 43758` in mediump (GPU dei telefoni) produce quadrettature e righe; questo no
+float hash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
@@ -76,7 +85,8 @@ void main() {
   // la luce segue il cursore (solo dove c'e')
   float m = smoothstep(0.5, 0.0, length((vUv - uMouse) * vec2(asp, 1.0)));
   c += pal(f + 0.35) * m * 0.09 * uStrength;
-  c += (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.022;
+  // dither FERMO (non dipende dal tempo): toglie le bande nei gradienti senza sfarfallare a ogni fotogramma
+  c += (hash(floor(gl_FragCoord.xy)) - 0.5) * 0.012;
   gl_FragColor = vec4(c, 1.0);
 }`;
 
