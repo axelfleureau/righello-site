@@ -162,6 +162,8 @@
       </div>
 
       <div class="cta__group" bind:this={group}>
+        <!-- la domanda resta leggibile a fine scena: il titolo si e' frantumato nel pulsante, la nota senza di lei perderebbe il suo senso -->
+        <p class="cta__q" aria-hidden="true">Dove vuoi essere <em>tra sei mesi?</em></p>
         <p class="cta__note" bind:this={note}>
           Raccontacelo in due righe. Ti rispondiamo entro 72 ore lavorative e partiamo da lì: la prima chiamata è gratuita.
         </p>
@@ -234,6 +236,19 @@
     align-items: center;
     gap: clamp(1.5rem, 4vh, 2.5rem);
     will-change: transform;
+  }
+  .cta__q {
+    margin: 0 0 0.9rem;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    text-align: center;
+    color: var(--text-primary);
+  }
+  .cta__q em {
+    font-style: normal;
+    color: var(--brand-pink-ink);
   }
   .cta__note {
     max-width: 38rem;
