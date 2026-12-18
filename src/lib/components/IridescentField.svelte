@@ -41,7 +41,7 @@ uniform float uScroll;
 uniform float uStrength;
 varying vec2 vUv;
 
-// hash senza seno (Hoskins): `sin(...) * 43758` in mediump (GPU dei telefoni) produce quadrettature e righe; questo no
+// hash senza seno (Hoskins): sin(...) * 43758 in mediump (GPU dei telefoni) produce quadrettature e righe; questo no
 float hash(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
   p3 += dot(p3, p3.yzx + 33.33);
