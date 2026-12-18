@@ -53,7 +53,7 @@ function parseContext(context: unknown): Record<string, string> {
  * la hero mostra il video dentro il mockup, non a tutto schermo. `q_auto:eco` toglie qualita' che a quella grandezza non si vede.
  * La «finestra» a tutto schermo chiede da sola una larghezza maggiore (vedi `$lib/utils/video-url`).
  */
-const VIDEO_WIDTH: Record<VideoSection, number> = { hero: 720, showcase: 1280, reels: 540, testimonials: 720 };
+const VIDEO_WIDTH: Record<VideoSection, number> = { hero: 640, showcase: 960, reels: 480, testimonials: 540 };
 
 function buildVideoUrl(publicId: string, section: VideoSection): string {
   return `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/video/upload/f_auto,q_auto:eco,w_${VIDEO_WIDTH[section]},c_limit/v1/${publicId}.mp4`;

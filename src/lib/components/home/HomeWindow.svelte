@@ -49,12 +49,23 @@
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
-        if (e.isIntersecting) near = true;
         if (visible && !raf) raf = requestAnimationFrame(loop);
       },
       { rootMargin: '60% 0px' }
     );
     io.observe(root);
+
+    // Il video si scarica solo quando chi visita ha cominciato a scorrere e la sezione e' a meno di ~1,6 schermi.
+    // (Non basta «e' vicina»: prima che la hero fissa abbia preso la sua altezza, la sezione sembra appena sotto il primo
+    // schermo e il file da qualche MB partiva insieme al caricamento della pagina.)
+    const checkNear = () => {
+      if (near) return;
+      if (window.scrollY > 150 && root.getBoundingClientRect().top < window.innerHeight * 1.6) {
+        near = true;
+        window.removeEventListener('scroll', checkNear);
+      }
+    };
+    window.addEventListener('scroll', checkNear, { passive: true });
 
     const loop = () => {
       raf = 0;
@@ -71,6 +82,7 @@
     };
     return () => {
       io.disconnect();
+      window.removeEventListener('scroll', checkNear);
       cancelAnimationFrame(raf);
     };
   });
