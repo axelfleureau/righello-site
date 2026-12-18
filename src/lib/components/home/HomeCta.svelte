@@ -269,7 +269,7 @@
     min-width: 44px;
     padding: 1rem 2rem;
     border-radius: 9999px;
-    background: var(--brand-pink);
+    background: var(--brand-pink-deep); /* bianco su #d6487e = 4,12:1; su questo rosa 5:1 */
     color: #fff;
     font-size: 1.125rem;
     font-weight: 600;

@@ -349,7 +349,7 @@
       background: transparent;
       border: 1px solid transparent;
       border-radius: 1rem;
-      opacity: 0.35;
+      opacity: 0.74; /* con 0,35 il testo scendeva a 1,9:1 di contrasto: illeggibile; a 0,74 resta sopra 4,5:1 */
       transform: scale(0.96);
       transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
