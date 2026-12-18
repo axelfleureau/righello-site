@@ -851,11 +851,11 @@
         <span class="hero-line block"><span class="hero-line__in gradient-text" style="--i:1">{heroSlide.titleGradient}</span></span>
       </h1>
       
-      <p class="hero-fx text-base sm:text-lg md:text-xl text-[var(--text-secondary)] mb-5 md:mb-8 max-w-xl leading-relaxed" style="--d:0.62s">
+      <p class="hero-fx text-base sm:text-lg md:text-xl text-[var(--text-secondary)] mb-5 md:mb-8 max-w-xl leading-relaxed" style="--d:0.18s">
         {heroSlide.description}
       </p>
       
-      <div class="hero-fx flex flex-wrap gap-3 md:gap-4 mb-6 md:mb-10 justify-center lg:justify-start" style="--d:0.78s">
+      <div class="hero-fx flex flex-wrap gap-3 md:gap-4 mb-6 md:mb-10 justify-center lg:justify-start" style="--d:0.28s">
         <MagneticButton href={contactHref()} variant="primary">
           Iniziamo a parlare
           <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -868,7 +868,7 @@
       </div>
       
       <!-- Desktop/tablet: credibility badges inside hero-text (left column) -->
-      <div class="hero-fx flex flex-wrap gap-4 md:gap-6 justify-center lg:justify-start cred-badges-desktop" style="--d:0.94s">
+      <div class="hero-fx flex flex-wrap gap-4 md:gap-6 justify-center lg:justify-start cred-badges-desktop" style="--d:0.38s">
         {#each credibilityBadges as badge}
           <div class="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
             {#if badge.icon === 'meta'}
@@ -1093,11 +1093,11 @@
   }
   .hero-line__in {
     display: inline-block;
-    animation: hero-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-    animation-delay: calc(0.12s + var(--i, 0) * 0.14s);
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(0.04s + var(--i, 0) * 0.09s);
   }
   .hero-fx {
-    animation: hero-fade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation: hero-fade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: var(--d, 0.6s);
   }
   .hero-eyebrow {
