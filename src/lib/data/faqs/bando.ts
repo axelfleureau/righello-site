@@ -19,7 +19,7 @@ export const bandoFaqs: Faq[] = [
   {
     question: 'Il bando è ancora aperto?',
     answer:
-      'No. Lo sportello 2026 era attivo dal 10 giugno alle ore 16:00 del 31 luglio 2026 e ha esaurito le risorse disponibili. Al momento non è stato annunciato un nuovo round: iscriviti per essere avvisato quando (e se) la Regione riaprirà la misura.'
+      'No. Lo sportello 2026 era attivo dalle ore 9:00 del 10 giugno alle ore 16:00 del 31 luglio 2026 e ha esaurito le risorse disponibili, anche dopo due rifinanziamenti. Sulla pagina ufficiale della Regione (aggiornata al 17 novembre 2026) non risulta un nuovo avviso: iscriviti per essere avvisato quando (e se) la Regione riaprirà la misura.'
   },
   {
     question: 'Posso finanziare software su misura?',

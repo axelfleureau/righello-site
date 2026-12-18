@@ -22,7 +22,7 @@
   const procedureNoticePdfUrl = 'https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/industria/FOGLIA204/allegati/nota_informativa_procedimento.pdf';
   const privacyPdfUrl = 'https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/industria/FOGLIA204/allegati/Informativa_privacy.pdf';
   const agentsService = getServiceBySlug('agenti-ai')!;
-  const informationDate = '23 settembre 2026';
+  const informationDate = '17 novembre 2026'; // data di ultimo aggiornamento della pagina ufficiale della Regione, letta il 18/12/2026
 
   const icons: Record<IconKey, string> = {
     percent: '<path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',
@@ -352,7 +352,7 @@
           La misura poteva coprire fino al 75% della spesa ammissibile. Lo sportello 2026 ha esaurito le risorse, ma Righello ti aiuta comunque a costruire il progetto AI giusto per la tua azienda, con o senza contributo.
         </p>
         <p class="status-line">
-          Situazione al {informationDate}: il bando 2026 è chiuso dal 31 luglio (ore 16:00) per esaurimento risorse. Non è stato ancora annunciato un nuovo round.
+          Situazione al {informationDate}: la pagina ufficiale della Regione indica le risorse esaurite. Dopo la scadenza del 31 luglio (ore 16:00) ci sono stati due rifinanziamenti (11 settembre e 10 novembre) e, il 17 novembre, il decreto definitivo con l’elenco delle istanze non istruite per esaurimento risorse. Non risulta un nuovo avviso.
         </p>
         <p class="search-intent-line">
           In breve: il bando AI FVG 2026 finanziava progetti di intelligenza artificiale in Friuli Venezia Giulia. Questa pagina resta come guida a requisiti e spese ammissibili, utile anche se e quando la misura riaprirà.
@@ -429,7 +429,7 @@
       <RevealOnScroll animation="fade">
       <div class="source-note">
         <p>
-          Situazione aggiornata al {informationDate}: le informazioni sono basate sulla scheda ufficiale LavoroImpresa FVG, sul bando pubblicato dalla Regione Friuli Venezia Giulia e sul comunicato regionale dell’8 giugno 2026. Prima di presentare domanda è sempre necessario verificare la documentazione ufficiale.
+          Situazione aggiornata al {informationDate}, data dell’ultimo aggiornamento della pagina ufficiale della Regione Friuli Venezia Giulia dedicata alla misura; le informazioni si basano su quella pagina, sul bando e sul comunicato regionale dell’8 giugno 2026. Prima di presentare domanda è sempre necessario verificare la documentazione ufficiale.
         </p>
         <div class="official-source-links" aria-label="Fonti ufficiali sul bando Intelligenza Artificiale FVG">
           <span>Fonti ufficiali</span>
@@ -843,7 +843,7 @@
         <p class="eyebrow">Cosa è successo</p>
         <h2>Il fondo da 1 milione di euro si è esaurito</h2>
         <p>
-          La procedura era a sportello: le domande arrivate prima hanno esaurito il fondo disponibile prima della scadenza formale del 31 luglio. Non è stato ancora annunciato un nuovo round per il 2026.
+          La procedura era a sportello, in ordine cronologico di presentazione e fino a esaurimento delle risorse. La Regione l’ha rifinanziata due volte (11 settembre e 10 novembre) e il 17 novembre ha pubblicato l’elenco definitivo delle istanze non istruite per esaurimento risorse. Sulla pagina ufficiale non risulta un nuovo avviso.
         </p>
       </div>
       </RevealOnScroll>
