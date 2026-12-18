@@ -92,9 +92,14 @@
         const run = Math.max(120, vh * 0.95 - r.height);
         const t = Math.min(1, Math.max(0, (vh * 0.9 - r.bottom) / run));
         follow = true;
-        pos = Math.min(0.999, 0.02 + t * 0.96);
-        const i = Math.min(n - 1, Math.floor(pos * n));
-        if (i !== active) active = i;
+        // i capitoli non durano uguale: il primo (quello che si legge all'arrivo) resta di piu'. Punti di cambio sul percorso:
+        // 02 a 45 %, 03 a 82 %. Il marcatore resta sempre dentro il tratto del capitolo attivo: scala e testo non si contraddicono.
+        const breaks = n === 3 ? [0, 0.45, 0.82, 1] : Array.from({ length: n + 1 }, (_, k) => k / n);
+        let k = 0;
+        while (k < n - 1 && t >= breaks[k + 1]) k++;
+        const local = Math.min(1, Math.max(0, (t - breaks[k]) / (breaks[k + 1] - breaks[k])));
+        pos = Math.min(0.999, Math.max(0.001, (k + 0.08 + local * 0.84) / n));
+        if (k !== active) active = k;
       } else {
         follow = false;
       }
