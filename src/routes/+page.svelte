@@ -220,7 +220,7 @@
   <SocialReelShowcase externalItems={data.reelItems} />
 </div>
 
-<SectionDivider fromColor="var(--bg-secondary)" toColor="var(--bg-primary)" />
+<ChapterThread label="Come lavoriamo" fromColor="var(--bg-secondary)" toColor="var(--bg-primary)" />
 
 <HomeMetodo />
 
@@ -236,11 +236,11 @@
   />
 </section>
 
-<SectionDivider fromColor="var(--bg-secondary)" toColor="var(--bg-primary)" />
+<ChapterThread label="Le domande più frequenti" fromColor="var(--bg-secondary)" toColor="var(--bg-primary)" />
 
 <HomeFaq />
 
-<SectionDivider fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
+<ChapterThread label="Parliamone" fromColor="var(--bg-primary)" toColor="var(--bg-secondary)" />
 
 <HomeCta href={schedulingUrl} />
 
