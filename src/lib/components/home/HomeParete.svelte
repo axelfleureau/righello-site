@@ -23,8 +23,119 @@
 
   let wall: HTMLElement;
 
+  type Side = 'left' | 'right' | 'top' | 'bottom';
+  const MAGNET_PX = 6; // attrazione massima: pochi pixel
+  const OFF: Record<Side, { xPercent: number; yPercent: number }> = {
+    left: { xPercent: -101, yPercent: 0 },
+    right: { xPercent: 101, yPercent: 0 },
+    top: { xPercent: 0, yPercent: -101 },
+    bottom: { xPercent: 0, yPercent: 101 }
+  };
+
+  // Lato piu' vicino al punto (x, y) rispetto al rettangolo: da li' entra e da li' esce il velo.
+  function sideOf(r: DOMRect, x: number, y: number): Side {
+    const nx = (x - (r.left + r.width / 2)) / (r.width / 2 || 1);
+    const ny = (y - (r.top + r.height / 2)) / (r.height / 2 || 1);
+    return Math.abs(nx) > Math.abs(ny) ? (nx < 0 ? 'left' : 'right') : ny < 0 ? 'top' : 'bottom';
+  }
+
+  /** Un solo gestore delegato sulla griglia; ritorna la pulizia. */
+  function setupHover(gsap: typeof import('gsap').gsap): () => void {
+    let active: HTMLElement | null = null;
+    let mx: ((v: number) => void) | null = null;
+    let my: ((v: number) => void) | null = null;
+    let off = { x: 0, y: 0 };
+    const veilOf = (t: HTMLElement) => t.querySelector<HTMLElement>('.tile__veil');
+    const imgOf = (t: HTMLElement) => t.querySelector<HTMLElement>('.tile__img');
+
+    const enter = (t: HTMLElement, side: Side) => {
+      const v = veilOf(t);
+      const im = imgOf(t);
+      if (!v || !im) return;
+      active = t;
+      gsap.killTweensOf(v);
+      gsap.set(v, { ...OFF[side], autoAlpha: 1 });
+      gsap.to(v, { xPercent: 0, yPercent: 0, duration: 0.45, ease: 'power3.out', overwrite: true });
+      off = { x: 0, y: 0 };
+      mx = gsap.quickTo(im, 'x', { duration: 0.5, ease: 'power3.out' });
+      my = gsap.quickTo(im, 'y', { duration: 0.5, ease: 'power3.out' });
+    };
+    const leave = (t: HTMLElement, side: Side) => {
+      const v = veilOf(t);
+      const im = imgOf(t);
+      if (v) gsap.to(v, { ...OFF[side], duration: 0.4, ease: 'power3.inOut', overwrite: true, onComplete: () => { gsap.set(v, { autoAlpha: 0 }); } });
+      if (im) gsap.to(im, { x: 0, y: 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+      if (active === t) { active = null; mx = my = null; }
+    };
+    const rectOf = (t: HTMLElement) => {
+      const im = imgOf(t)!;
+      const r = im.getBoundingClientRect();
+      // il rettangolo di riferimento e' quello a riposo, senza lo spostamento magnetico
+      return new DOMRect(r.left - off.x, r.top - off.y, r.width, r.height);
+    };
+    const tileOf = (e: Event) => ((e.target as Element | null)?.closest?.('.tile') as HTMLElement | null) ?? null;
+    const fine = (e: PointerEvent) => e.pointerType === 'mouse' || e.pointerType === 'pen';
+
+    const onOver = (e: PointerEvent) => {
+      if (!fine(e)) return;
+      const t = tileOf(e);
+      if (!t || t === active) return;
+      if (active) leave(active, sideOf(rectOf(active), e.clientX, e.clientY));
+      enter(t, sideOf(t.getBoundingClientRect(), e.clientX, e.clientY));
+    };
+    const onOut = (e: PointerEvent) => {
+      if (!fine(e) || !active) return;
+      const to = (e.relatedTarget as Element | null)?.closest?.('.tile');
+      if (to === active) return;
+      leave(active, sideOf(rectOf(active), e.clientX, e.clientY));
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!fine(e) || !active || !mx || !my) return;
+      const r = rectOf(active);
+      const nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2 || 1)));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2 || 1)));
+      off = { x: nx * MAGNET_PX, y: ny * MAGNET_PX };
+      mx(off.x);
+      my(off.y);
+    };
+    // Tastiera: stesso velo, entra dal basso
+    const onFocusIn = (e: FocusEvent) => {
+      const t = tileOf(e);
+      if (!t || t === active || !(e.target as Element).matches(':focus-visible')) return;
+      if (active) leave(active, 'bottom');
+      enter(t, 'bottom');
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      const t = tileOf(e);
+      if (t && t === active) leave(t, 'bottom');
+    };
+
+    wall.addEventListener('pointerover', onOver);
+    wall.addEventListener('pointerout', onOut);
+    wall.addEventListener('pointermove', onMove, { passive: true });
+    wall.addEventListener('focusin', onFocusIn);
+    wall.addEventListener('focusout', onFocusOut);
+    return () => {
+      wall.removeEventListener('pointerover', onOver);
+      wall.removeEventListener('pointerout', onOut);
+      wall.removeEventListener('pointermove', onMove);
+      wall.removeEventListener('focusin', onFocusIn);
+      wall.removeEventListener('focusout', onFocusOut);
+      gsap.killTweensOf(wall.querySelectorAll('.tile__veil, .tile__img'));
+      wall.querySelectorAll<HTMLElement>('.tile__veil, .tile__img').forEach((n) => gsap.set(n, { clearProps: 'all' }));
+    };
+  }
+
   onMount(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let teardownHover: (() => void) | undefined;
+    // Velo direction-aware + attrazione magnetica: solo con puntatore fine (sul tocco la tessera resta com'e').
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      import('$lib/utils/gsap').then(({ gsap }) => {
+        if (!wall) return;
+        teardownHover = setupHover(gsap);
+      });
+    }
     const rowEls = Array.from(wall.querySelectorAll<HTMLElement>('.wall__row'));
     if (!rowEls.length) return;
 
@@ -86,6 +197,7 @@
     document.fonts?.ready.then(measure);
 
     return () => {
+      teardownHover?.();
       io.disconnect();
       window.removeEventListener('resize', onResize);
       if (raf) cancelAnimationFrame(raf);
@@ -116,6 +228,10 @@
                 decoding="async"
                 style={s.imagePosition ? `object-position: ${s.imagePosition}` : undefined}
               />
+              <span class="tile__veil" aria-hidden="true">
+                <span class="tile__veil-cta">Apri la scheda</span>
+                <span class="tile__veil-st"><i class="tone tone--{s.status.tone}"></i>{s.status.label}</span>
+              </span>
             </span>
             <span class="tile__info">
               <span>{s.name}</span>
@@ -182,6 +298,7 @@
     text-decoration: none;
   }
   .tile__img {
+    position: relative;
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
@@ -194,6 +311,43 @@
     height: 100%;
     object-fit: cover;
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* Velo direction-aware: nascosto di base (anche senza JS e sul tocco); lo script lo fa entrare dal lato del puntatore. */
+  .tile__veil {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    padding: 0.75rem 0.85rem;
+    background: color-mix(in srgb, var(--text-primary) 88%, transparent);
+    color: var(--bg-primary);
+    pointer-events: none;
+    visibility: hidden;
+    will-change: transform;
+  }
+  .tile__veil-cta {
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .tile__veil-st {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .tile__veil .tone {
+    width: 0.55em;
+    height: 0.55em;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .tile__veil { display: flex; }
+    .tile__img { will-change: transform; }
   }
   .tile__info {
     display: flex;
