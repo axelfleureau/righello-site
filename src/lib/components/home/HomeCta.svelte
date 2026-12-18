@@ -274,8 +274,49 @@
     font-size: 1.125rem;
     font-weight: 600;
     text-decoration: none;
-    box-shadow: 0 0 0 calc(var(--halo) * 10px) rgba(214, 72, 126, calc(0.25 * var(--halo)));
+    /* niente anello scuro: la luce e' iridescente (vedi ::before e ::after) */
+    box-shadow: 0 14px 44px -14px rgba(214, 72, 126, calc(0.35 + 0.35 * var(--halo)));
     transition: background-color 0.2s;
+  }
+  /* Baglio iridescente: un gradiente conico (rosa, viola, ciano, ambra, orchidea) che gira piano attorno al pulsante.
+     Il centro e' tagliato dalla maschera, cosi' la luce sta solo fuori e il rosa del pulsante non cambia. */
+  @property --ang {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  .cta__btn::before,
+  .cta__btn::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    background: conic-gradient(from var(--ang), #ff4fa3, #a78bfa, #22d3ee, #fde68a, #f0abfc, #ff4fa3);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: cta-spin 7s linear infinite;
+  }
+  /* alone morbido, piu' largo (cresce con --halo quando le lettere arrivano) */
+  .cta__btn::before {
+    inset: calc(-8px - var(--halo) * 6px);
+    padding: calc(8px + var(--halo) * 6px);
+    filter: blur(calc(7px + var(--halo) * 6px));
+    opacity: calc(0.5 + var(--halo) * 0.35);
+  }
+  /* filo nitido */
+  .cta__btn::after {
+    inset: -2px;
+    padding: 2px;
+    opacity: 0.95;
+  }
+  @keyframes cta-spin {
+    to { --ang: 360deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta__btn::before,
+    .cta__btn::after { animation: none; }
   }
   .cta__btn:hover {
     background: var(--brand-pink-deep);
