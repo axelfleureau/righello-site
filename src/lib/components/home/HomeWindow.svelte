@@ -17,6 +17,7 @@
    *  - movimento ridotto: scena aperta, ferma, con le tre battute una sotto l'altra.
    */
   import { onMount } from 'svelte';
+  import { videoWidth } from '$lib/utils/video-url';
 
   export let videoSrc: string | undefined = undefined;
   export let poster: string | undefined = undefined;
@@ -76,7 +77,8 @@
 
   // il video si carica e parte solo quando la sezione e' vicina
   $: if (near && video && videoSrc && !video.src) {
-    video.src = videoSrc;
+    // sul telefono basta il file della hero (e' gia' in cache: nessun byte in piu'); da 900 px serve piu' risoluzione
+    video.src = (window.matchMedia('(min-width: 900px)').matches ? videoWidth(videoSrc, 1080) : videoSrc) ?? videoSrc;
     video.play().catch(() => {});
   }
 </script>

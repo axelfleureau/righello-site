@@ -48,8 +48,15 @@ function parseContext(context: unknown): Record<string, string> {
 
 // URL costruiti a mano: `cloudinary.url()` dell'SDK usa `__dirname` e non funziona su Cloudflare Workers.
 // Stessa forma che produce l'SDK (verificata sul sito pubblicato).
-function buildVideoUrl(publicId: string): string {
-  return `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/video/upload/f_auto,q_auto/v1/${publicId}.mp4`;
+/**
+ * Larghezza massima servita per sezione (c_limit: mai ingrandita). Il file originale pesava 6 MB per un telefono largo ~280 px:
+ * la hero mostra il video dentro il mockup, non a tutto schermo. `q_auto:eco` toglie qualita' che a quella grandezza non si vede.
+ * La «finestra» a tutto schermo chiede da sola una larghezza maggiore (vedi `$lib/utils/video-url`).
+ */
+const VIDEO_WIDTH: Record<VideoSection, number> = { hero: 720, showcase: 1280, reels: 540, testimonials: 720 };
+
+function buildVideoUrl(publicId: string, section: VideoSection): string {
+  return `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/video/upload/f_auto,q_auto:eco,w_${VIDEO_WIDTH[section]},c_limit/v1/${publicId}.mp4`;
 }
 
 function buildThumbnailUrl(publicId: string): string {
@@ -88,7 +95,7 @@ export async function getVideosBySection(section: VideoSection): Promise<Cloudin
       const youtubeId = ctx.youtubeId || undefined;
       return {
         publicId: r.public_id as string,
-        url: youtubeId ? '' : buildVideoUrl(r.public_id as string),
+        url: youtubeId ? '' : buildVideoUrl(r.public_id as string, section),
         thumbnailUrl: youtubeId
           ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
           : buildThumbnailUrl(r.public_id as string),
