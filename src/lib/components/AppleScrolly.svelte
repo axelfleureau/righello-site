@@ -1,4 +1,5 @@
 <script lang="ts">
+  import HeroRuler from './HeroRuler.svelte';
   import { contactHref } from '$lib/data/contact';
   import { onMount, onDestroy, tick } from 'svelte';
   import { browser } from '$app/environment';
@@ -914,6 +915,9 @@
       </div>
     </div>
 
+    <!-- Solo telefono: il righello dei servizi (i capitoli a scorrimento della versione larga non ci sono) -->
+    <HeroRuler items={slides.map((x) => ({ step: x.step, title: x.title, description: x.description }))} />
+
     <!-- Mobile only: credibility badges appear BELOW the phone mockup.
          On desktop/tablet these are hidden — the desktop version lives inside .hero-text above. -->
     <div class="cred-badges-mobile" aria-hidden="true">
@@ -1612,6 +1616,11 @@
      sees a structural DOM change — only a style change, which is safe. */
   .audio-badge-gone {
     display: none;
+  }
+
+  /* sul telefono il controllo del suono e' gia' sul telefono («Silenzia»): questo avviso finiva sopra i badge di credibilita' */
+  @media (max-width: 767px) {
+    .audio-badge { display: none !important; }
   }
 
   .audio-on {
