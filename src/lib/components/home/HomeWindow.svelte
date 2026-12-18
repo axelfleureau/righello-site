@@ -36,6 +36,8 @@
   const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
   onMount(() => {
+    // senza video la sezione non viene disegnata: `root` non esiste e non c'e' niente da osservare
+    if (!root) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       open = 1;
       near = true;
