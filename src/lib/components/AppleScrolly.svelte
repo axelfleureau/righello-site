@@ -1,5 +1,6 @@
 <script lang="ts">
   import HeroRuler from './HeroRuler.svelte';
+  import HeroScrollFx from './HeroScrollFx.svelte';
   import { contactHref } from '$lib/data/contact';
   import { onMount, onDestroy, tick } from 'svelte';
   import { browser } from '$app/environment';
@@ -789,6 +790,7 @@
 </script>
 
 <section bind:this={container} class="apple-scrolly">
+  {#if container}<HeroScrollFx target={container} />{/if}
   <div class="absolute inset-0 hero-bg"></div>
   <RippleGrid 
     gridColor="#D6487E"
@@ -1116,6 +1118,35 @@
   @keyframes hero-rule { from { transform: scaleX(0); } }
   @media (prefers-reduced-motion: reduce) {
     .hero-line__in, .hero-fx, .hero-eyebrow, .hero-rule { animation: none; }
+  }
+
+  /* ── Telefono: effetti a scorrimento (variabile --hs scritta da HeroScrollFx: 0 = in cima, 1 = quasi uscita) ──
+     Si usano le proprieta' `translate` e `opacity` (non `transform`): non confliggono con le animazioni d'entrata
+     e il telefono non viene mai trasformato da qui. */
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .hero-text .hero-eyebrow,
+    .hero-text h1 {
+      translate: 0 calc(var(--hs, 0) * -44px);
+      opacity: calc(1 - var(--hs, 0) * 1.1);
+    }
+    .hero-text .hero-fx {
+      translate: 0 calc(var(--hs, 0) * -26px);
+      opacity: calc(1 - var(--hs, 0) * 0.9);
+    }
+    /* anelli di misura dietro il telefono: si allargano e si spengono mentre si scorre */
+    .phone-area::before {
+      content: '';
+      position: absolute;
+      inset: -16%;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at 50% 50%, transparent 0 26px, rgba(214, 72, 126, 0.3) 26px 27px);
+      -webkit-mask-image: radial-gradient(circle, #000 22%, transparent 68%);
+      mask-image: radial-gradient(circle, #000 22%, transparent 68%);
+      transform: scale(calc(1 + var(--hs, 0) * 1.5));
+      opacity: calc(0.95 - var(--hs, 0) * 0.95);
+    }
   }
 
   .hero-text {

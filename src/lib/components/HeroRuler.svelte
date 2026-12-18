@@ -7,7 +7,7 @@
    *
    * Scelte (Deciso):
    *  - il tema e' la marca: un righello che si legge con il dito. Nessuna icona, nessuna emoji;
-   *  - parte da solo (un capitolo ogni ~3,6 s) solo mentre e' in vista, e si ferma per 6 s a ogni gesto;
+   *  - a scorrimento: mentre la scala attraversa lo schermo il marcatore scivola da 01 a 03; il dito comanda per 4 s;
    *  - niente libreria: pointer events, CSS e un solo timer; pulizia completa a fine vita;
    *  - movimento ridotto: nessun avanzamento automatico, nessuna animazione, restano le voci da toccare;
    *  - SSR: gia' nell'HTML del server il primo capitolo, leggibile senza JS;
@@ -25,10 +25,11 @@
   let lastTouch = 0;
   let visible = false;
   let reduce = false;
+  let follow = false; // la scala segue lo scorrimento (finche' il dito non la prende)
 
   const TICKS = 49;
   $: n = Math.max(1, items.length);
-  $: marker = dragging ? pos : (active + 0.5) / n;
+  $: marker = dragging || follow ? pos : (active + 0.5) / n;
   // altezza di ogni tacca: sale con la vicinanza al marcatore (effetto lente)
   $: ticks = Array.from({ length: TICKS }, (_, i) => {
     const x = i / (TICKS - 1);
@@ -58,27 +59,48 @@
   function up() {
     dragging = false;
     lastTouch = Date.now();
+    follow = false;
   }
   function pick(i: number) {
     active = i;
+    pos = (i + 0.5) / n;
+    follow = false;
     lastTouch = Date.now();
   }
 
   onMount(() => {
     reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
+    let raf = 0;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf && !reduce) raf = requestAnimationFrame(loop);
+      },
+      { threshold: 0.05 }
+    );
     io.observe(root);
-    let timer = 0;
-    if (!reduce) {
-      timer = window.setInterval(() => {
-        if (!visible || dragging || document.hidden) return;
-        if (Date.now() - lastTouch < 6000) return;
-        active = (active + 1) % n;
-      }, 3600);
-    }
+
+    // Effetto a scorrimento: mentre la scala attraversa lo schermo (dal 92 % al 38 % dell'altezza), il marcatore
+    // scivola da 01 a 03 e il capitolo cambia con lui. Se il dito la prende, comanda lui per 4 s; poi riprende lo scorrimento.
+    const loop = () => {
+      raf = 0;
+      if (!visible) return;
+      if (!dragging && Date.now() - lastTouch > 4000) {
+        const r = root.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const t = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (vh * 0.54)));
+        follow = true;
+        pos = Math.min(0.999, 0.02 + t * 0.96);
+        const i = Math.min(n - 1, Math.floor(pos * n));
+        if (i !== active) active = i;
+      } else {
+        follow = false;
+      }
+      raf = requestAnimationFrame(loop);
+    };
     return () => {
       io.disconnect();
-      window.clearInterval(timer);
+      cancelAnimationFrame(raf);
     };
   });
 </script>

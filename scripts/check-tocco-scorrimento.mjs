@@ -43,12 +43,13 @@ try {
       await page.waitForTimeout(450);
       for (const fx of [0.08, 0.5, 0.92]) {
         for (const fy of [0.3, 0.75]) {
-          const before = await page.evaluate(() => window.scrollY);
-          if (before >= maxY - 8) continue; // fine pagina: non c'e' piu' dove scorrere
+          // il fondo si rilegge a ogni gesto: la pagina puo' crescere o accorciarsi dopo il caricamento di immagini e video
+          const { before, maxNow } = await page.evaluate(() => ({ before: window.scrollY, maxNow: document.documentElement.scrollHeight - window.innerHeight }));
+          if (before >= maxNow - 8) continue; // fine pagina: non c'e' piu' dove scorrere
           await cdp.send('Input.synthesizeScrollGesture', { x: Math.round(w * fx), y: Math.round(h * fy), yDistance: -250, speed: 900, gestureSourceType: 'touch' });
           await page.waitForTimeout(450);
           const after = await page.evaluate(() => window.scrollY);
-          const room = maxY - before; // quanto spazio restava
+          const room = (await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)) - before; // quanto spazio restava
           if (after - before < Math.min(120, room - 4)) {
             const who = await page.evaluate(
               ([x, y]) => {
