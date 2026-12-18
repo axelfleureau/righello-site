@@ -184,7 +184,10 @@
     z-index: 1;
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    overflow-x: hidden;
+    /* `clip`, non `hidden`: con `overflow-x: hidden` e `overflow-y: visible` il browser calcola overflow-y = auto e
+       il piede diventa un contenitore di scorrimento. Sul telefono un dito che parte li' scorreva il piede e non la
+       pagina: si restava bloccati prima del fondo. `clip` taglia senza creare un contenitore scorrevole. */
+    overflow-x: clip;
     overflow-y: visible;
     /* il contenuto che risale si taglia sul bordo alto del piede (e solo li') */
     clip-path: inset(0 0 -600px 0);
